@@ -1,0 +1,452 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.72in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{cite}
+\usepackage{enumitem}
+\usepackage{array}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=green!45!black,
+  urlcolor=blue!55!black,
+  pdftitle={AgentMVCC: Serializable Multi-Agent Concurrency Control and Cost-Aware Semantic Conflict Resolution Across Heterogeneous Tool State},
+  pdfauthor={Sushovan Mandal}
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\newcommand{\sys}{\textsc{AgentMVCC}}
+\newcommand{\bench}{\textsc{MultiAgent-CrossState-Bench}}
+\newcommand{\rw}{\xrightarrow{\text{rw}}}
+\newcommand{\ww}{\xrightarrow{\text{ww}}}
+\newcommand{\wrdep}{\xrightarrow{\text{wr}}}
+
+\title{\textbf{AgentMVCC: Serializable Multi-Agent Concurrency Control and Cost-Aware Semantic Conflict Resolution Across Heterogeneous Tool State}}
+
+\author{
+  \textbf{Sushovan Mandal}\\
+  Independent Researcher\\
+  \texttt{https://github.com/sushovan-gh/agent-mvcc}
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Parallel tool-using language model agents increasingly operate over shared, heterogeneous state spanning relational databases (SQL), source repositories (Git and filesystems), and external REST or Model Context Protocol (MCP) services. Because existing multi-agent orchestration frameworks lack cross-state transactional isolation, concurrent agents suffer from silent \emph{lost updates} and cross-adapter \emph{write-skew} anomalies that violate application invariants without raising errors. Conversely, applying classical Optimistic Concurrency Control (OCC) or Serializable Snapshot Isolation (SSI) naively to agentic workloads triggers cascading abort-and-retry loops, discarding multi-step reasoning trajectories and wasting tens of thousands of tokens per committed task.
+
+We present \sys{}, a pluggable serializable multi-agent concurrency control and cost-aware semantic conflict-resolution runtime. \sys{} coordinates heterogeneous state adapters---DuckDB SQL, copy-on-write Git/filesystem overlays, and versioned REST/MCP endpoints---under a unified snapshot version clock with automatic fine-grained read/write-set extraction (\texttt{sqlglot} AST parsing, Python AST symbol extraction, and hierarchical JSON path tracking). A cross-state Dependency Serialization Graph (DSG) detects write-write conflicts and read-write anti-dependency cycles. Rather than blindly aborting conflicting transactions, \sys{} escalates through a cost-aware three-tier semantic resolver: (1) zero-token algebraic commutativity, (2) zero-token deterministic structural rebase (3-way Python AST symbol merge, relative-expression SQL re-evaluation, and structural JSON merge), and (3) minimal-context delta re-planning under an explicit token budget.
+
+We evaluate \sys{} on \bench{}, a reproducible suite of 120 concurrent cross-state workflows across five enterprise families and 2--16 parallel agents (three seeds per configuration). Compared to uncoordinated execution (\texttt{NO\_CC}: up to 58.3\% silent corruption and 78.6\% write-skew violations) and Snapshot Isolation (\texttt{SI}: up to 69.6\% write-skew violations), \sys{} achieves \textbf{0.0\% silent corruption} and \textbf{0.0\% write-skew violations} across all agent counts. At $N=16$ parallel agents, \sys{} delivers \textbf{3.1$\times$ higher throughput} than classical \texttt{OCC} and \texttt{SSI} (68.4 vs.\ 22.1 and 21.9 txns/s), \textbf{100.0\% task completion} (vs.\ 37.4\%--38.3\%), and reduces token waste per committed task by \textbf{99.3\%} (175.1 vs.\ 25,134.6 and 23,750.7 tokens).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Modern autonomous agents rely on iterative reasoning-and-acting loops~\cite{yao2023react,schick2023toolformer} to query databases, edit source files, and invoke remote APIs. To reduce wall-clock latency and scale across complex enterprise workflows---such as repository-wide refactoring~\cite{jimenez2024swebench}, financial order fulfillment, telemetry rollouts, and on-call incident handoffs---practitioners increasingly deploy multi-agent frameworks~\cite{wu2023autogen,hong2024metagpt} that execute $N$ specialized agents concurrently over shared operational state.
+
+Unfortunately, concurrency control in multi-agent systems remains largely ad hoc. While relational databases provide ACID transactions internally~\cite{gray1978notes,berenson1995critique}, real-world agent workflows routinely span \emph{heterogeneous} stateful backends: a single agent task may read a budget ledger in SQL, patch a Python module in a Git repository, and update a quota or incident roster via a REST/MCP API. No single storage engine mediates all three substrates. When parallel agents execute tool calls without cross-state coordination, two severe failure modes emerge:
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Silent Corruption (Lost Updates):} Two agents read version $v_0$ of a shared SQL row, Python source file, or JSON document, compute independent updates, and write back concurrently. The second write silently clobbers the first---dropping counter increments, overwriting disjoint function edits in the same file, or losing telemetry updates---without raising any runtime exception.
+  \item \textbf{Cross-State Write Skew:} Two agents read a shared invariant spanning multiple backends (for example, checking that a SQL budget balance plus a REST spend ledger stays within a \$100 limit, or ensuring at least one engineer remains on call across a SQL roster, a REST paging policy, and a Git runbook). Each agent observes a valid snapshot and writes to a \emph{disjoint} key or adapter. Even under Snapshot Isolation (\texttt{SI})~\cite{berenson1995critique}, both commits succeed because their write sets are disjoint, silently violating the cross-state invariant.
+\end{enumerate}
+
+A natural systems response is to enforce Serializability across all adapters using Optimistic Concurrency Control (\texttt{OCC})~\cite{kung1981optimistic} or Serializable Snapshot Isolation (\texttt{SSI})~\cite{cahill2008serializable,cahill2009serializable,ports2012serializable}. However, agentic transactions differ fundamentally from microsecond OLTP transactions in two ways:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Long-lived read-compute phases:} An agent transaction spans multiple LLM reasoning steps and tool calls, widening the concurrency window and driving contention rates above 80\% at $N=16$ parallel agents.
+  \item \textbf{Asymmetric abort cost (Token Amplification):} Aborting an OLTP transaction wastes microseconds of CPU. Aborting a five-step agent transaction discards 3,200--4,800 tokens of prior reasoning and forces full-trajectory replay. Under high contention, abort-and-retry loops suffer severe livelock: in our experiments at $N=16$, classical \texttt{OCC} and \texttt{SSI} abort 85.6\%--86.3\% of attempts, waste 23,751--25,135 tokens per committed task, and complete fewer than 39\% of tasks within three attempts.
+\end{itemize}
+
+\paragraph{Key Insight.} Most conflicts among parallel agents are \emph{syntactic} rather than irreconcilably semantic. Concurrent counter increments commute algebraically~\cite{weihl1988commutativity}; edits to disjoint Python functions in the same module or relative SQL updates (\texttt{balance = balance - 40}) can be deterministically rebased against the latest committed snapshot with zero LLM calls; and even genuine write-skew conflicts only require exposing the \emph{minimal committed delta} to the agent rather than replaying its entire history.
+
+\paragraph{Contributions.} This paper makes four contributions:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Unified Cross-State SSI Architecture (\Cref{sec:arch}):} We design \sys{}, a pluggable MVCC and SSI coordinator over heterogeneous SQL (DuckDB), Git/filesystem, and REST/MCP adapters with automatic AST- and path-level read/write-set extraction and atomic cross-adapter commit/rollback.
+  \item \textbf{Cost-Aware Three-Tier Semantic Resolution (\Cref{sec:resolver}):} We formalize a strictly escalating resolution pipeline---Tier~1 algebraic commutativity, Tier~2 deterministic AST/SQL/JSON structural rebase with safety guards, and Tier~3 minimal-context delta re-planning---and prove that resolved schedules preserve serializability and cross-state invariants (\Cref{thm:serializability,thm:invariants}).
+  \item \textbf{Reproducible Cross-State Benchmark (\Cref{sec:eval}):} We introduce \bench{}, comprising 120 concurrent multi-agent workflows across five enterprise families with ground-truth corruption and write-skew oracles and a transparent token-cost accounting model.
+  \item \textbf{Empirical Evaluation and Ablation (\Cref{sec:results}):} Across 2--16 parallel agents, \sys{} eliminates all silent corruption and write-skew anomalies (0.0\%), sustains 3.1$\times$ higher throughput than \texttt{OCC}/\texttt{SSI} at $N=16$, achieves 100\% task completion, and cuts token waste per committed task by 99.3\%. Our ablation at $N=8$ quantifies the marginal contribution of each resolution tier.
+\end{enumerate}
+
+\section{Background and Anomaly Taxonomy}
+\label{sec:background}
+
+We formalize multi-agent state interactions using Adya's generalized isolation framework~\cite{adya1999weak} and the Cahill--R{\"o}hm--Fekete SSI model~\cite{cahill2008serializable,fekete2005making}.
+
+\subsection{Heterogeneous Resource Model}
+Let $\mathcal{A} = \{\text{sql}, \text{git\_fs}, \text{rest\_mcp}\}$ denote the set of registered state adapters. Every logical state item accessed by an agent is identified by a four-tuple resource key:
+\begin{equation}
+  k = (\text{adapter},\ \text{resource},\ \text{subkey},\ \text{predicate}) \in \mathcal{K}.
+\end{equation}
+Two keys $k_1, k_2 \in \mathcal{K}$ \emph{overlap}, written $k_1 \bowtie k_2$, iff they belong to the same adapter and resource, their subkeys overlap (equality, wildcard \texttt{None}, or hierarchical JSON path prefix), and their predicates are not provably disjoint (for instance, two equality predicates on the same SQL column with distinct literals, \texttt{id = 1} vs.\ \texttt{id = 2}, are disjoint, whereas aggregate scans conservatively overlap row writes).
+
+A multi-agent transaction $T_i$ begins at a monotonic snapshot timestamp $s_i = \text{start\_ts}(T_i)$, reads a set of keys $R(T_i) \subseteq \mathcal{K}$ from committed version $s_i$, stages a sequence of typed write operations $W(T_i)$ over keys $\text{keys}(W(T_i)) \subseteq \mathcal{K}$, and attempts to commit at timestamp $c_i > s_i$.
+
+\subsection{Cross-State Concurrency Anomalies}
+Given a set of concurrent transactions, we define three dependency relations~\cite{adya1999weak}:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Write-Write ($T_i \ww T_j$):} $T_i$ commits a version of $k$ that $T_j$ subsequently overwrites ($k_i \bowtie k_j$, $c_i < c_j$).
+  \item \textbf{Write-Read ($T_i \wrdep T_j$):} $T_j$ reads a version of $k$ committed by $T_i$ ($c_i \le s_j$).
+  \item \textbf{Read-Write Anti-Dependency ($T_i \rw T_j$):} $T_i$ reads a version of $k$ prior to $T_j$'s concurrent overwrite ($k_i \bowtie k_j$, $s_i < c_j$, and $T_i$ did not observe $T_j$'s write).
+\end{itemize}
+
+\begin{definition}[Silent Corruption / Lost Update]
+A schedule exhibits a \emph{lost update} (Adya's \texttt{P4}) when two concurrent transactions $T_1, T_2$ read the same version of $k$ and both commit writes to $k$ ($T_1 \rw T_2 \land T_2 \rw T_1$, or uncoordinated overwrite without version validation) such that the effect of the earlier write is absent from the post-commit state.
+\end{definition}
+
+\begin{definition}[Cross-State Write Skew]
+A schedule exhibits \emph{cross-state write skew} (Adya's \texttt{G2-item}) when concurrent transactions $T_1, T_2$ read overlapping state across one or more adapters $\mathcal{A}$, write to disjoint keys $k_1 \not\bowtie k_2$ (potentially in different adapters), and form an anti-dependency cycle $T_1 \rw T_2 \rw T_1$ that violates a global invariant $I(\Sigma)$ even though each transaction preserves $I$ in isolation.
+\end{definition}
+
+\paragraph{Concrete Cross-State Example.} Consider an enterprise on-call handoff workflow spanning three adapters: a SQL \texttt{oncall\_roster} table, a REST \texttt{/pager/policy} endpoint, and a Git \texttt{runbook.md} file, governed by the invariant that at least one engineer must remain active on call. Agents $A_1$ and $A_2$ start at snapshot $s_0$ where both Alice and Bob are active. $A_1$ verifies count $\ge 2$ and marks Alice off-duty across SQL, REST, and Git; concurrently, $A_2$ observes the same snapshot and marks Bob off-duty. Because Alice's and Bob's rows/keys are disjoint, \texttt{SI}'s first-committer-wins (FCW) rule detects zero write-write overlap and commits both---leaving zero engineers on call.
+
+\subsection{The Token-Amplification Problem}
+Let $L_i$ denote the number of reasoning-and-tool steps in agent $T_i$'s trajectory, and let $\tau_{\text{step}}$ denote the mean token cost per step (prompt context, tool schema, reasoning, and tool outputs). Under classical \texttt{OCC} or \texttt{SSI}, an abort at commit time forces $T_i$ to discard its entire trajectory and replay from a fresh snapshot, incurring $\tau_{\text{replay}}(T_i) = L_i \cdot \tau_{\text{step}}$ wasted tokens per abort. If a transaction suffers $r$ aborts before committing (or failing at retry limit $R_{\max}$), total token waste grows linearly with $r$ and super-linearly with $N$ as contention collapses the commit probability $p_c(N)$:
+\begin{equation}
+  \mathbb{E}[\text{TokenWaste per Committed Task}] \approx \frac{1 - p_c(N)}{p_c(N)} \cdot L \cdot \tau_{\text{step}}.
+  \label{eq:token-amp}
+\end{equation}
+As $p_c(N) \to 0.14$ at $N=16$, classical \texttt{SSI} wastes over $6\times$ a task's base token cost on aborted attempts alone, motivating semantic conflict resolution.
+
+\section{AgentMVCC Architecture and Formal Model}
+\label{sec:arch}
+
+\sys{} interposes a lightweight, in-process transactional coordinator between parallel agents and heterogeneous tool adapters (\Cref{fig:arch-diagram}).
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.95\columnwidth}{\footnotesize\ttfamily
+\textbf{Parallel Tool-Using Agents} ($A_1, A_2, \dots, A_N$)\\
+\hspace*{1.4cm}$\downarrow$ \texttt{begin()}, tool calls, \texttt{commit()}\\
+\rule{\linewidth}{0.4pt}\\
+\textbf{TransactionCoordinator} (\texttt{NO\_CC|SI|OCC|SSI|AGENT\_MVCC})\\
+\textbullet\ Monotonic \texttt{SnapshotVersion} clock ($v_0, v_1, \dots$)\\
+\textbullet\ \texttt{SSIGraph}: directed \texttt{ww}, \texttt{wr}, \texttt{rw} edges + cycle detector\\
+\textbullet\ Atomic multi-adapter commit \& version rollback\\
+\textbullet\ \textbf{Cost-Aware 3-Tier Semantic Resolver:}\\
+\hspace*{0.4cm}T1: Algebraic Commutativity (0 tokens)\\
+\hspace*{0.4cm}T2: Deterministic AST / SQL / JSON Rebase (0 tokens)\\
+\hspace*{0.4cm}T3: Minimal-Context Delta Re-plan ($\le B_{\max}$ tokens)\\
+\rule{\linewidth}{0.4pt}\\
+\hspace*{0.1cm}$\downarrow$ \hspace*{2.0cm} $\downarrow$ \hspace*{2.0cm} $\downarrow$\\
+\textbf{DuckDBSQL} \hspace*{0.6cm} \textbf{GitFSAdapter} \hspace*{0.4cm} \textbf{RestMCPAdapter}\\
+\texttt{sqlglot} R/W \hspace*{0.5cm} CoW overlays \hspace*{0.55cm} Versioned JSON\\
+Snapshot DB \hspace*{0.45cm} Python AST sym \hspace*{0.25cm} ETags + comp.
+}}
+\caption{High-level architecture of \sys{}. Parallel agents execute against isolated adapter snapshots while \texttt{TransactionCoordinator} tracks cross-state dependencies and resolves conflicts via the three-tier semantic pipeline.}
+\label{fig:arch-diagram}
+\end{figure}
+
+\subsection{Unified Transaction Coordinator and SSI Graph}
+The \texttt{TransactionCoordinator} maintains a monotonically increasing global version counter $V$ protected by a commit lock, a registry of heterogeneous \texttt{StateAdapter} instances, a list of global cross-state invariant predicates $\mathcal{I} = \{I_1, \dots, I_m\}$, and an \texttt{SSIGraph} tracking active and committed transactions.
+
+When an agent invokes \texttt{begin(agent\_id)}, the coordinator binds a new transaction $T$ to snapshot version $s_T = V$. All reads performed through registered adapters execute against their version-$s_T$ snapshot and append extracted \texttt{ResourceKey}s to $R(T)$. All writes are staged in transaction-private buffers as typed \texttt{WriteOp} records carrying a semantic operation kind (\texttt{OVERWRITE}, \texttt{ADD\_DELTA}, \texttt{SET\_INSERT}, \texttt{SQL\_DML}, \texttt{AST\_EDIT}, \texttt{JSON\_PATCH}) and append keys to $W(T)$.
+
+At \texttt{commit(T)}, the coordinator evaluates conflicts against all concurrent committed transactions $\mathcal{C}(T) = \{T' \mid c_{T'} > s_T\}$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Write-Write (\texttt{ww}) Detection:} Checks whether any $k \in W(T)$ overlaps any $k' \in W(T')$ for $T' \in \mathcal{C}(T)$.
+  \item \textbf{Read-Write (\texttt{rw}) Anti-Dependency Tracking:} Records directed edges $T \rw T'$ whenever $R(T) \bowtie W(T')$ for $T' \in \mathcal{C}(T)$, and $T' \rw T$ whenever $R(T') \bowtie W(T)$ for active or concurrent committed $T'$.
+  \item \textbf{Cycle and Dangerous-Structure Detection:} Following Cahill et al.~\cite{cahill2008serializable}, \texttt{SSIGraph} detects both explicit directed cycles in the dependency graph (\texttt{detect\_cycle}) and \emph{dangerous structures} $T_1 \rw T_2 \rw T_3$ where $T_2$ is a committed pivot with both an incoming and outgoing \texttt{rw}-antidependency edge.
+\end{enumerate}
+
+Importantly, \sys{} distinguishes \emph{single-object read-modify-write} (\texttt{ww} conflict where $T$ reads and writes the same key $k$ modified by $T'$) from \emph{multi-object write skew} (a genuine \texttt{rw} cycle across distinct keys or adapters). Non-cyclic \texttt{rw} edges (e.g., $T_1$ reads $A$ and writes $B$ while $T_2$ writes $A$) are permitted to commit directly under \texttt{SSI} and \texttt{AGENT\_MVCC}, eliminating the false aborts inherent to standard \texttt{OCC}~\cite{kung1981optimistic}. Aborted transactions purge their incident edges from \texttt{SSIGraph} to prevent cascading false aborts.
+
+\subsection{Heterogeneous State Adapters}
+Each backend implements a common \texttt{StateAdapter} interface: \texttt{snapshot(version)}, \texttt{stage\_write(txn, op)}, \texttt{apply\_committed(txn, new\_version)}, \texttt{restore\_version(version)}, \texttt{rollback(txn)}, and \texttt{get\_committed\_delta(since\_version, keys)}.
+
+\paragraph{DuckDBSQLAdapter.} Wraps an in-process DuckDB engine~\cite{raasveldt2019duckdb} with per-version table snapshots so each transaction reads from an isolated clone of version $s_T$. Every SQL query and DML statement is parsed via \texttt{sqlglot} into an AST to extract table names, referenced/mutated columns, and normalized \texttt{WHERE} predicates. Aggregate queries (\texttt{SUM}, \texttt{COUNT}, \texttt{AVG}) and unpredicated scans record wildcard subkeys so they conservatively overlap row-level writes. During Tier~2 rebase, relative self-referencing updates (e.g., \texttt{SET balance = balance - 40}) are re-executed against a scratch clone of the latest committed database state and verified against SQL post-condition invariants.
+
+\paragraph{GitFSAdapter.} Provides copy-on-write filesystem overlays (with optional Git commit integration) versioned by $V$. When reading or writing Python source files, the adapter parses the module using Python's \texttt{ast} module to extract top-level symbol footprints (\texttt{def:fn}, \texttt{class:Cls}, \texttt{import:...}, \texttt{var:...}) and compares the modified file against the transaction's base snapshot to record only the actually mutated symbols in $W(T)$. Disjoint symbol edits in the same file therefore have non-overlapping fine-grained keys while preserving file-level version tracking for deterministic 3-way AST merging.
+
+\paragraph{RestMCPAdapter.} Models versioned JSON resources served over REST or MCP tool endpoints with optimistic ETags, idempotency keys, and optional compensation callbacks. Reads and patches extract hierarchical dot-paths (e.g., \texttt{budget.spent}, \texttt{roster.alice}) so disjoint JSON subtrees can be merged structurally while parent/child paths overlap conservatively. On cross-adapter rollback, registered compensation hooks are invoked in reverse staging order.
+
+\subsection{Cost-Aware Three-Tier Semantic Resolution}
+\label{sec:resolver}
+
+When \texttt{AGENT\_MVCC} detects a conflict at commit time, rather than aborting immediately, it runs the cost-aware escalation protocol in \Cref{fig:alg-commit}.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.95\columnwidth}{\footnotesize
+\textbf{Algorithm 1: \sys{} Commit and 3-Tier Resolution}\\[2pt]
+\textbf{Input:} Transaction $T$ with $s_T, R(T), W(T)$, mode \texttt{AGENT\_MVCC}, optional \texttt{ReplanCallback} $\phi$, invariants $\mathcal{I}$.\\
+\textbf{Output:} \texttt{CommitResult(committed, tier, commit\_ts, tokens\_used)}\\[2pt]
+\rule{\linewidth}{0.4pt}
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+  \item Acquire coordinator commit lock; let $\mathcal{C} \leftarrow \{T' \mid c_{T'} > s_T\}$.
+  \item Compute \texttt{ww} overlaps and tentative \texttt{rw} edges against $\mathcal{C}$ and active txns; classify conflicts as \textsc{WriteWrite}, \textsc{WriteSkew}, or \textsc{None}.
+  \item \textbf{if} no conflicts \textbf{then} \textbf{return} \textsc{AtomicCommit}($T$, \texttt{NONE}, $0$).
+  \item \textbf{// Tier 1: Algebraic Commutativity (0 tokens)}
+  \item \textbf{if} conflict is \textsc{WriteWrite} (no \textsc{WriteSkew}) \textbf{and} $\forall (op, op')$ conflicting pairs commute (\texttt{ADD\_DELTA}+\texttt{ADD\_DELTA}, \texttt{SET\_INSERT}+\texttt{SET\_INSERT}, or disjoint subkeys):
+  \item \quad \textbf{if} \textsc{AtomicCommit}($T$, \texttt{TIER1}, $0$) satisfies $\mathcal{I}$ \textbf{then return} success.
+  \item \textbf{// Tier 2: Deterministic Structural Rebase (0 tokens)}
+  \item \textbf{if} conflict is \textsc{WriteWrite} (no \textsc{WriteSkew}):
+  \item \quad $W_{\text{reb}} \leftarrow \textsc{Rebase}(W(T), \text{base}=s_T, \text{head}=V)$ via AST 3-way merge, relative SQL re-eval, or JSON 3-way merge.
+  \item \quad \textbf{if} $W_{\text{reb}} \neq \bot$ \textbf{and} \textsc{AtomicCommit}($T[W_{\text{reb}}]$, \texttt{TIER2}, $0$) satisfies $\mathcal{I}$ \textbf{then return} success.
+  \item \textbf{// Tier 3: Minimal-Context Delta Re-plan ($\le B_{\max}$ tokens)}
+  \item \textbf{if} $\phi \neq \bot$:
+  \item \quad $\Delta \leftarrow \bigcup_{a \in \mathcal{A}_T} a.\text{get\_committed\_delta}(s_T, \text{conflict\_keys})$.
+  \item \quad Build \texttt{MinimalReplanContext}($\Delta$, violated invariants); estimate prompt tokens $\hat{\tau}_{\text{prompt}}$.
+  \item \quad \textbf{if} $\hat{\tau}_{\text{prompt}} \le B_{\max}$ \textbf{and} $\hat{\tau}_{\text{prompt}} < \tau_{\text{replay}}(T)$:
+  \item \quad\quad $W_{\text{new}}, \tau_{\text{used}} \leftarrow \phi(\Delta)$; re-check invariants $\mathcal{I}$.
+  \item \quad\quad \textbf{if} valid \textbf{and} \textsc{AtomicCommit}($T[W_{\text{new}}]$, \texttt{TIER3}, $\tau_{\text{used}}$) succeeds \textbf{then return} success.
+  \item Purge $T$ from \texttt{SSIGraph}, invoke adapter \texttt{rollback}($T$), \textbf{return} \texttt{ABORT}.
+\end{enumerate}
+}}
+\caption{Commit and cost-aware three-tier semantic conflict resolution protocol in \sys{}.}
+\label{fig:alg-commit}
+\end{figure}
+
+\paragraph{Tier 1: Algebraic Commutativity (0 tokens).}
+Following Weihl's commutativity-based concurrency control~\cite{weihl1988commutativity}, \texttt{CommutativityChecker} verifies whether every conflicting write pair $(op_1, op_2)$ satisfies $op_1 \circ op_2 \equiv op_2 \circ op_1$ on the target resource state. Supported commutative rules include: (i) numeric \texttt{ADD\_DELTA} operations (e.g., counter increments/decrements across SQL or REST), (ii) set-union \texttt{SET\_INSERT} operations, and (iii) writes to strictly disjoint subkeys. Commutative commits execute in sub-millisecond time at zero token cost, followed by mandatory global invariant verification.
+
+\paragraph{Tier 2: Deterministic Structural Rebase (0 tokens).}
+When writes do not commute algebraically but remain structurally reconcilable without LLM reasoning, \texttt{DeterministicRebaser} applies adapter-specific 3-way merges against the latest committed snapshot $V$:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Python AST 3-Way Merge:} Extracts top-level AST definitions from base ($s_T$), head ($V$), and local ($T$) versions. If the set of symbols modified between base and head is disjoint from the symbols modified by $T$, the rebaser synthesizes the merged module and validates syntax via \texttt{ast.parse}. Overlapping edits to the same symbol escalate to Tier~3.
+  \item \textbf{SQL Relative-Expression Rebase:} Re-evaluates relative self-referencing \texttt{UPDATE} statements (e.g., \texttt{UPDATE accounts SET balance = balance - 40 WHERE id = 1}) and non-conflicting \texttt{INSERT}s against a scratch clone of the committed DuckDB snapshot. Crucially, a \emph{safety guard} rejects stale hardcoded literal overwrites (e.g., \texttt{SET balance = 60} computed from a stale read of 100) and escalates them to Tier~3 so lost updates cannot sneak through rebase.
+  \item \textbf{Structural JSON 3-Way Merge:} Recursively merges non-overlapping JSON subtrees; leaf-level value collisions escalate to Tier~3.
+\end{itemize}
+
+\paragraph{Tier 3: Minimal-Context Delta Re-plan.}
+True multi-object \texttt{WRITE\_SKEW} cycles, overlapping edits to the same AST symbol or JSON leaf, and post-condition invariant failures cannot be resolved syntactically. Instead of aborting and replaying the full trajectory, \texttt{MinimalReplanGenerator} queries each involved adapter for only the committed delta $\Delta$ on conflicting keys since $s_T$, packages $\Delta$ with any violated invariant descriptions into a compact \texttt{MinimalReplanContext}, and invokes the agent's \texttt{ReplanCallback}.
+
+\paragraph{Cost Model.}
+Let $\tau_{\text{replay}}(T) = \max(1, |R(T)| + |W(T)|) \cdot \tau_{\text{step}}$ denote the estimated token cost of aborting and replaying $T$ (with default $\tau_{\text{step}} = 800$). For a resolution tier $r \in \{\text{T1}, \text{T2}, \text{T3}\}$, the net token savings are:
+\begin{equation}
+  \text{Saved}(T, r) = \begin{cases}
+    \tau_{\text{replay}}(T) & \text{if } r \in \{\text{T1}, \text{T2}\}, \\
+    \max\bigl(0,\ \tau_{\text{replay}}(T) - \tau_{\text{replan}}(T)\bigr) & \text{if } r = \text{T3},
+  \end{cases}
+  \label{eq:cost-model}
+\end{equation}
+where Tier~3 executes only if the estimated prompt size satisfies $\hat{\tau}_{\text{prompt}} \le B_{\max}$ (default $B_{\max} = 4000$) and $\hat{\tau}_{\text{prompt}} < \tau_{\text{replay}}(T)$; otherwise the transaction aborts cleanly.
+
+\subsection{Formal Correctness Properties}
+
+\begin{theorem}[Cross-State Serializability]
+\label{thm:serializability}
+Under modes \texttt{SSI} and \texttt{AGENT\_MVCC}, every committed schedule $\mathcal{S}$ over heterogeneous adapters $\mathcal{A}$ is conflict-equivalent to a serial schedule $\mathcal{S}^*$.
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+By Adya's theorem~\cite{adya1999weak} and Fekete et al.~\cite{fekete2005making}, a snapshot-isolated schedule is serializable iff its Dependency Serialization Graph (DSG) contains no directed cycle; moreover, every cycle in an SI schedule contains at least two adjacent \texttt{rw}-antidependency edges forming a dangerous structure $T_1 \rw T_2 \rw T_3$. In \sys{}, commits execute sequentially under the coordinator commit lock:
+(1) Direct commits succeed only when \texttt{SSIGraph} detects zero \texttt{ww} conflicts and neither a directed cycle nor a dangerous structure, preserving acyclicity.
+(2) Tier~1 commits occur only for non-write-skew \texttt{ww} conflicts where every overlapping operation pair commutes ($op_1 \circ op_2 \equiv op_2 \circ op_1$), meaning $T$'s state transition applied at version $V+1$ is observationally identical to executing $T$ immediately after $T'$ in serial order without forming a cycle.
+(3) Tier~2 and Tier~3 commits re-evaluate $T$'s writes directly against the latest committed snapshot $V$ under the commit lock (replacing $s_T$ with effective read version $V$), eliminating all incoming stale \texttt{rw} edges from $\mathcal{C}(T)$ and placing $T$ strictly at the tail of the serialization order at $c_T = V + 1$.
+Because aborted transactions are purged and multi-adapter writes commit atomically or roll back via \texttt{restore\_version}, the committed DSG remains acyclic by induction on $V$.
+\end{proof}
+
+\begin{theorem}[Invariant Preservation Under Tiered Resolution]
+\label{thm:invariants}
+Let $\mathcal{I} = \{I_1, \dots, I_m\}$ be the set of registered global and transaction-scoped invariants, and suppose initial state $\Sigma_0$ satisfies $\bigwedge_{j} I_j(\Sigma_0)$. Then every committed state $\Sigma_V$ produced by \sys{} satisfies $\bigwedge_{j} I_j(\Sigma_V)$.
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+Base case holds by assumption on $\Sigma_0$. For the inductive step at commit $V \to V+1$, regardless of whether a transaction commits directly or via Tier~1, Tier~2, or Tier~3, \textsc{AtomicCommit} applies all staged writes across the mutated adapters at version $V+1$ and evaluates every $I_j \in \mathcal{I}$ on the post-commit state $\Sigma_{V+1}$ while holding the commit lock. If any adapter raises an error or any $I_j(\Sigma_{V+1}) = \text{false}$, the coordinator invokes \texttt{restore\_version($V$)} on every applied adapter and executes REST/MCP compensation hooks before releasing the lock. Hence $\Sigma_{V+1}$ is exposed only if $\bigwedge_j I_j(\Sigma_{V+1})$ holds.
+\end{proof}
+
+\section{Implementation}
+\label{sec:impl}
+
+\sys{} is implemented in Python~3.12 ($\sim$1,800 lines of typed core code under \texttt{src/agent\_mvcc/}) using \texttt{duckdb} (v2.0.1) and \texttt{sqlglot} (v30.41.0), with zero external broker dependencies.
+
+\paragraph{Atomic Cross-Adapter Commit and Rollback.}
+Because DuckDB, the local filesystem, and REST/MCP endpoints do not share a native two-phase commit protocol, \texttt{TransactionCoordinator} implements an in-process atomic commit barrier. Before applying staged writes, the coordinator records \texttt{prev\_version} $= V$. Each mutated adapter applies its writes to produce version $V+1$ and is appended to an \texttt{applied\_adapters} list. Once all adapters succeed, all global and transaction-scoped invariant callables are evaluated against the live state. Any exception or invariant failure triggers \texttt{restore\_version(prev\_version)} across \texttt{applied\_adapters} and \texttt{rollback(txn\_id)} (which runs registered compensation hooks on \texttt{RestMCPAdapter}), ensuring all-or-nothing cross-state atomicity.
+
+\paragraph{Thread-Safe DuckDB Snapshots.}
+DuckDB connections are not concurrently shareable across threads for simultaneous queries. \texttt{DuckDBSQLAdapter} guards its primary committed connection with a reentrant lock and materializes isolated per-transaction in-memory snapshot connections cloned from version $s_T$ at \texttt{begin()} time. This allows $N$ parallel agent threads to execute arbitrary SQL reads concurrently without blocking the coordinator, while keeping commit-time validation and version advancement strictly serialized.
+
+\paragraph{Single-Object RMW vs.\ Multi-Object Write Skew.}
+A subtle engineering detail arises when an agent performs a single-object read-modify-write (e.g., reading \texttt{SELECT balance FROM accounts WHERE id = 1} and then updating \texttt{balance = balance - 10}). Under naive \texttt{rw} graph tracking, two concurrent agents doing RMW on the same row generate mutual \texttt{rw} edges ($T_1 \rw T_2 \rw T_1$) that look syntactically like a write-skew cycle even though the conflict is a single-object \texttt{ww} lost update eligible for Tier~1/Tier~2 resolution. \sys{} explicitly distinguishes single-object RMW (where all conflicting \texttt{rw} keys are subsets of the overlapping \texttt{ww} key set) from true multi-object \texttt{WRITE\_SKEW}, enabling Tier~1 commutativity and Tier~2 SQL/AST rebase to resolve RMW conflicts at zero token cost while strictly routing genuine write skew to Tier~3.
+
+\paragraph{Verification.}
+The runtime is backed by a 23-test \texttt{pytest} suite covering lost updates, SQL write skew, cross-adapter SQL+REST+Git write skew, three-transaction SSI cycles, non-cyclic \texttt{rw} acceptance, atomic cross-adapter rollback on invariant failure, all three resolution tiers (including stale-literal rejection in Tier~2 SQL rebase), and 12--16 thread concurrency stress tests.
+
+\section{Evaluation: \bench{}}
+\label{sec:eval}
+
+We evaluate \sys{} using \bench{}, a reproducible multi-threaded benchmark suite designed to measure safety, throughput, latency, and token efficiency across heterogeneous multi-agent workflows.
+
+\subsection{Experimental Setup}
+\paragraph{Hardware and Software.}
+All experiments were executed on an 8-core Intel Xeon Linux host (8 vCPUs, 15~GiB RAM, Linux 6.12.115) running Python~3.12.14, DuckDB~2.0.1, and \texttt{sqlglot}~30.41.0.
+
+\paragraph{Workload Families.}
+Each benchmark sweep executes \textbf{120 concurrent workflows} (24 per family) across five cross-state enterprise families:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \textbf{\texttt{budget\_fulfillment}} (SQL + REST; 5 steps, 4,000 replay tokens): 12 cross-state quota write-skew workflows (joint SQL balance + REST spend cap) and 12 relative SQL + REST budget rebase workflows.
+  \item \textbf{\texttt{codebase\_refactor}} (Git/FS; 6 steps, 4,800 replay tokens): 18 disjoint Python AST symbol edits in a shared service module and 6 overlapping edits to the same function symbol.
+  \item \textbf{\texttt{telemetry\_rollout}} (SQL + REST; 4 steps, 3,200 replay tokens): 18 pure commutative counter increments (\texttt{ADD\_DELTA}) across SQL and REST and 6 aggregate-read + relative-update rebase workflows.
+  \item \textbf{\texttt{oncall\_handoff}} (SQL + REST + Git/FS; 5 steps, 4,000 replay tokens): 24 three-state write-skew workflows enforcing that at least one engineer remains active on call across all three backends.
+  \item \textbf{\texttt{mixed\_enterprise}} (SQL + Git/FS + REST; 5 steps, 4,000 replay tokens): 8 non-cyclic \texttt{rw} workflows (testing false-abort avoidance vs.\ \texttt{OCC}), 8 combined commutative+AST+SQL workflows, and 8 three-state quota write-skew workflows.
+\end{enumerate}
+
+\paragraph{Modes, Scaling, and Token Accounting.}
+We compare five isolation modes---\texttt{NO\_CC}, \texttt{SI}, \texttt{OCC}, \texttt{SSI}, and \texttt{AGENT\_MVCC}---across $N \in \{2, 4, 8, 16\}$ parallel agent threads (synchronized via a thread barrier on attempt~0 to maximize realistic contention), repeated across three deterministic seeds (\texttt{42, 43, 44}) for a total of 7,200 workflow executions in the main sweep plus 1,440 workflow executions in the $N=8$ tier ablation (\texttt{SSI}, \texttt{AGENT\_MVCC\_T1}, \texttt{AGENT\_MVCC\_T1\_T2}, \texttt{AGENT\_MVCC\_FULL}). Each agent is permitted up to \texttt{MAX\_RETRIES = 2} (three total attempts).
+
+To ensure full reproducibility without non-deterministic external API billing variance, we use a transparent, deterministic token cost model: $\tau_{\text{step}} = 800$ tokens/step (yielding 3,200--4,800 tokens per aborted full-trajectory replay), 0 extra tokens for Tier~1 and Tier~2, and exact prompt-delta token estimation ($\lceil \text{chars}/4 \rceil$) plus 64 response tokens for Tier~3 minimal-context re-plans. Every workflow includes an independent ground-truth oracle verifying final state across all adapters for \emph{Silent Corruption} and \emph{Write-Skew Violations}.
+
+\subsection{Results and Analysis}
+\label{sec:results}
+
+\begin{table*}[t]
+\centering
+\caption{Overall \bench{} results across isolation modes and parallel agent counts $N \in \{2, 4, 8, 16\}$ (mean over 3 seeds, 120 workflows per sweep). \texttt{Corr.} = Silent Corruption Rate (\%); \texttt{Skew} = Write-Skew Violation Rate (\%); \texttt{1st-Att.} = First-Attempt Commit Rate (\%); \texttt{Commit} = Overall Task Completion (\%); \texttt{Tok/Commit} = Token Waste per Committed Task.}
+\label{tab:overall}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\textbf{Mode} & \textbf{$N$} & \textbf{Corr. (\%)} & \textbf{Skew (\%)} & \textbf{Tput (tx/s)} & \textbf{1st-Att. (\%)} & \textbf{Commit (\%)} & \textbf{Tok/Commit} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{Abort (\%)} \\
+\midrule
+\texttt{NO\_CC}      & 2  & 41.7 & 42.9 & 75.29 & 100.0 & 100.0 & 0.0      & 0.83  & 3.29  & 0.0  \\
+\texttt{SI}          & 2  & 0.0  & 42.9 & 71.88 & 71.7  & 100.0 & 1,133.3  & 0.21  & 2.45  & 22.1 \\
+\texttt{OCC}         & 2  & 0.0  & 0.0  & 68.74 & 50.0  & 100.0 & 2,000.0  & 0.18  & 1.98  & 33.3 \\
+\texttt{SSI}         & 2  & 0.0  & 0.0  & 68.07 & 53.3  & 100.0 & 1,866.7  & 0.23  & 2.01  & 31.8 \\
+\textbf{\texttt{AGENT\_MVCC}} & \textbf{2} & \textbf{0.0} & \textbf{0.0} & \textbf{74.00} & \textbf{100.0} & \textbf{100.0} & \textbf{46.1} & \textbf{1.24} & \textbf{5.31} & \textbf{0.0} \\
+\midrule
+\texttt{NO\_CC}      & 4  & 58.3 & 63.1 & 77.94 & 100.0 & 100.0 & 0.0      & 1.01  & 5.35  & 0.0  \\
+\texttt{SI}          & 4  & 0.0  & 63.7 & 65.64 & 49.2  & 91.9  & 3,580.0  & 0.34  & 4.44  & 47.6 \\
+\texttt{OCC}         & 4  & 0.0  & 0.0  & 55.06 & 25.0  & 82.6  & 6,377.2  & 0.29  & 3.12  & 61.6 \\
+\texttt{SSI}         & 4  & 0.0  & 0.0  & 55.38 & 30.0  & 82.2  & 6,177.1  & 0.33  & 3.16  & 60.9 \\
+\textbf{\texttt{AGENT\_MVCC}} & \textbf{4} & \textbf{0.0} & \textbf{0.0} & \textbf{72.11} & \textbf{100.0} & \textbf{100.0} & \textbf{82.3} & \textbf{1.99} & \textbf{11.53} & \textbf{0.0} \\
+\midrule
+\texttt{NO\_CC}      & 8  & 58.3 & 78.6 & 77.27 & 100.0 & 100.0 & 0.0      & 1.53  & 11.36 & 0.0  \\
+\texttt{SI}          & 8  & 0.0  & 67.9 & 45.88 & 37.9  & 67.5  & 8,244.5  & 2.10  & 10.54 & 67.4 \\
+\texttt{OCC}         & 8  & 0.0  & 0.0  & 32.31 & 12.5  & 53.0  & 15,105.8 & 2.10  & 13.69 & 79.1 \\
+\texttt{SSI}         & 8  & 0.0  & 0.0  & 31.58 & 18.3  & 52.5  & 14,851.2 & 2.27  & 13.96 & 78.8 \\
+\textbf{\texttt{AGENT\_MVCC}} & \textbf{8} & \textbf{0.0} & \textbf{0.0} & \textbf{71.62} & \textbf{100.0} & \textbf{100.0} & \textbf{117.1} & \textbf{4.39} & \textbf{22.45} & \textbf{0.0} \\
+\midrule
+\texttt{NO\_CC}      & 16 & 58.3 & 78.6 & 73.59 & 100.0 & 100.0 & 0.0      & 3.07  & 23.83 & 0.0  \\
+\texttt{SI}          & 16 & 0.0  & 69.6 & 37.57 & 32.3  & 56.4  & 11,692.1 & 6.73  & 24.36 & 74.5 \\
+\texttt{OCC}         & 16 & 0.0  & 0.0  & 22.06 & 6.3   & 37.4  & 25,134.6 & 6.50  & 42.57 & 86.3 \\
+\texttt{SSI}         & 16 & 0.0  & 0.0  & 21.88 & 12.5  & 38.3  & 23,750.7 & 7.20  & 43.42 & 85.6 \\
+\textbf{\texttt{AGENT\_MVCC}} & \textbf{16} & \textbf{0.0} & \textbf{0.0} & \textbf{68.36} & \textbf{100.0} & \textbf{100.0} & \textbf{175.1} & \textbf{11.11} & \textbf{48.24} & \textbf{0.0} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\paragraph{Safety and Anomaly Elimination.}
+\Cref{fig:safety} and \Cref{tab:overall} demonstrate the severity of uncoordinated and weakly isolated multi-agent execution. Under \texttt{NO\_CC}, silent corruption reaches 41.7\% at $N=2$ and 58.3\% at $N \ge 4$ (100.0\% on \texttt{budget\_fulfillment} and \texttt{codebase\_refactor}), while write-skew violations climb from 42.9\% ($N=2$) to 78.6\% ($N \in \{8, 16\}$). Snapshot Isolation (\texttt{SI}) eliminates all lost updates (0.0\% silent corruption) via first-committer-wins, but fails to prevent write skew: 42.9\%--69.6\% of invariant-guarded workflows violate their cross-state invariants, including 100.0\% of \texttt{oncall\_handoff} workflows. By contrast, \texttt{OCC}, \texttt{SSI}, and \sys{} achieve \textbf{0.0\% silent corruption} and \textbf{0.0\% write-skew violations} across every agent count and seed.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_safety_anomalies.pdf}
+  \caption{Silent corruption and write-skew violation rates at $N=8$ parallel agents. \texttt{NO\_CC} suffers pervasive corruption (58.3\%) and skew (78.6\%); \texttt{SI} eliminates lost updates but allows 67.9\% write skew; \texttt{OCC}, \texttt{SSI}, and \sys{} achieve 0.0\% anomalies.}
+  \label{fig:safety}
+\end{figure}
+
+\paragraph{Throughput and Scaling.}
+\Cref{fig:throughput} plots committed throughput and task completion rate from $N=2$ to $N=16$. While \texttt{OCC} and \texttt{SSI} guarantee serializability, their commit-time abort rates escalate from 31.8\%--33.3\% at $N=2$ to 85.6\%--86.3\% at $N=16$, collapsing throughput from 68.1--68.7~txns/s down to 21.9--22.1~txns/s and leaving over 61\% of tasks uncommitted after three attempts. Note also that \texttt{SSI} achieves higher first-attempt commit rates than \texttt{OCC} across all $N$ (e.g., 12.5\% vs.\ 6.3\% at $N=16$) because \texttt{SSI} permits non-cyclic \texttt{rw} workflows in \texttt{mixed\_enterprise} without false aborts.
+
+\sys{} avoids throughput collapse entirely: by resolving conflicts semantically in-place, it sustains \textbf{74.0~txns/s} at $N=2$, \textbf{71.6~txns/s} at $N=8$ (2.27$\times$ \texttt{SSI}), and \textbf{68.4~txns/s} at $N=16$ (\textbf{3.12$\times$ \texttt{SSI}} and \textbf{3.10$\times$ \texttt{OCC}}), maintaining a \textbf{100.0\% first-attempt and overall commit rate} throughout. On \texttt{codebase\_refactor} at $N=16$, where AST symbol rebase resolves 70.3\% of attempts at zero token cost, \sys{} reaches 473.6~txns/s versus 86.9~txns/s for \texttt{SSI} (5.45$\times$).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig2_throughput_scaling.pdf}
+  \caption{Committed throughput (txns/s) and overall task commit rate across $N \in \{2, 4, 8, 16\}$ parallel agents. \sys{} sustains near-flat throughput and 100\% completion while \texttt{OCC} and \texttt{SSI} degrade sharply under contention.}
+  \label{fig:throughput}
+\end{figure*}
+
+\paragraph{Token Waste and Latency Overhead.}
+\Cref{fig:tokens} shows token waste per committed task across agent counts. Under \texttt{OCC} and \texttt{SSI}, token waste explodes from 1,867--2,000 tokens at $N=2$ to \textbf{23,750.7--25,134.6 tokens per committed task} at $N=16$---reaching 47,810--54,328 tokens on \texttt{oncall\_handoff}. \sys{} incurs only \textbf{46.1 tokens} at $N=2$, \textbf{117.1 tokens} at $N=8$, and \textbf{175.1 tokens} at $N=16$---a \textbf{99.3\% reduction} relative to both \texttt{SSI} (99.26\%) and \texttt{OCC} (99.30\%).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_token_waste.pdf}
+  \caption{Token waste per committed task across $N \in \{2, 4, 8, 16\}$ agents for serializable modes. Tiered resolution cuts token waste by 99.3\% at $N=16$ compared to \texttt{OCC} and \texttt{SSI}.}
+  \label{fig:tokens}
+\end{figure}
+
+This token efficiency comes with negligible coordination latency: at $N=16$, \sys{}'s median commit latency is 11.11~ms (p95: 48.24~ms, p99: 57.53~ms), actually achieving a \emph{lower} p99 tail latency than \texttt{OCC} (62.81~ms) and \texttt{SSI} (63.49~ms) because it avoids repeated retry queueing. Relative to typical LLM inference latencies (500--5,000~ms per step), \sys{}'s millisecond coordination overhead is less than 1\% of end-to-end agent execution time.
+
+\paragraph{Resolution Tier Breakdown and $N=8$ Ablation.}
+At $N=16$, \sys{} commits 12.5\% of transactions directly, resolves \textbf{14.1\%} via Tier~1 algebraic commutativity (concentrated in \texttt{telemetry\_rollout}: 70.3\% Tier~1, 0.0 token waste), resolves \textbf{34.4\%} via Tier~2 deterministic rebase (70.3\% on \texttt{codebase\_refactor}, 46.9\% on \texttt{budget\_fulfillment}), and escalates \textbf{39.1\%} to Tier~3 minimal-context re-planning (93.8\% on \texttt{oncall\_handoff}, where genuine three-state write skew requires semantic coordination), with \textbf{0.0\% aborts}.
+
+\begin{table}[t]
+\centering
+\caption{Resolution-tier ablation study at $N=8$ parallel agents (3 seeds, 120 workflows/sweep). All configurations maintain 0.0\% silent corruption and 0.0\% write-skew violations.}
+\label{tab:ablation}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Configuration} & \textbf{Tput} & \textbf{1st-Att.} & \textbf{Commit} & \textbf{Tok/Com} & \textbf{Abort} \\
+ & \textbf{(tx/s)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{(tokens)} & \textbf{(\%)} \\
+\midrule
+\texttt{SSI} (baseline)        & 32.71 & 18.3  & 52.6  & 14,839.0 & 78.8 \\
+\texttt{AGENT\_MVCC\_T1}       & 33.88 & 31.5  & 56.0  & 12,504.9 & 75.1 \\
+\texttt{AGENT\_MVCC\_T1\_T2}   & 48.22 & 63.5  & 77.9  & 4,654.9  & 53.2 \\
+\textbf{\texttt{AGENT\_MVCC\_FULL}} & \textbf{69.56} & \textbf{100.0} & \textbf{100.0} & \textbf{117.1} & \textbf{0.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fig4_tier_breakdown_ablation.pdf}
+  \caption{Resolution-tier distribution by workload family at $N=8$ (left) and $N=8$ incremental tier ablation (right). Each tier delivers substantial, complementary gains in commit rate, throughput, and token savings.}
+  \label{fig:ablation}
+\end{figure*}
+
+\Cref{tab:ablation} and \Cref{fig:ablation} quantify each tier's marginal impact at $N=8$:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Enabling \textbf{Tier~1 alone} raises first-attempt commits from 18.3\% to 31.5\% and cuts token waste by 15.7\% (14,839 $\to$ 12,505 tokens) by eliminating aborts on commutative telemetry counters.
+  \item Adding \textbf{Tier~2 deterministic rebase} produces a major jump: first-attempt commits double to 63.5\%, overall completion reaches 77.9\%, throughput climbs 47.4\% to 48.22~txns/s, and token waste drops \textbf{68.6\%} (to 4,655 tokens)---all with zero LLM re-plan calls.
+  \item Adding \textbf{Tier~3 minimal-context re-planning} resolves the remaining genuine write-skew and same-symbol conflicts, pushing completion to \textbf{100.0\%}, throughput to \textbf{69.56~txns/s} (2.13$\times$ \texttt{SSI}), and slashing token waste by \textbf{99.2\%} (to 117.1 tokens).
+\end{itemize}
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\paragraph{Irreversible External Side Effects.}
+\sys{}'s atomic rollback relies on adapter-level version restoration (DuckDB snapshots, CoW filesystem overlays) and registered compensation hooks for REST/MCP endpoints. External APIs with non-compensatable physical side effects (e.g., dispatching an irreversible email or wire transfer) cannot be undone after execution. In production deployments, such actions should be buffered inside the transaction's write set and dispatched only \emph{after} \texttt{TransactionCoordinator} validates serializability and invariants at commit time (a commit-hook pattern).
+
+\paragraph{Deterministic vs.\ Live-LLM Tier~3 Re-planning.}
+In \bench{}, Tier~3 callbacks execute deterministic, invariant-aware delta re-planners so that benchmark numbers are 100\% reproducible across seeds and hardware. When backed by a live LLM, a Tier~3 re-plan could occasionally propose an update that still violates a global invariant; \sys{} handles this safely via \Cref{thm:invariants} by re-validating every returned \texttt{WriteOp} against $\mathcal{I}$ and falling back to clean abort if validation fails.
+
+\paragraph{Scalability and Memory Footprint.}
+The current coordinator runs in-process with a centralized commit lock and in-memory DuckDB table snapshots, which is ideal for single-node multi-agent orchestrators (2--32 agents) and keeps coordination latency in the low milliseconds. Scaling to hundreds of geo-distributed agents or multi-gigabyte databases would benefit from replacing full table clones with native MVCC database engines (e.g., PostgreSQL \texttt{SERIALIZABLE}~\cite{ports2012serializable} or DuckDB native checkpoints), sharding \texttt{SSIGraph} by resource namespace, and bounding \texttt{SSIGraph} history via watermark garbage collection of committed transactions older than the oldest active snapshot.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{MVCC, OCC, and Serializable Snapshot Isolation.}
+Multiversion concurrency control was introduced by Reed~\cite{reed1978naming} and formalized by Bernstein and Goodman~\cite{bernstein1983multiversion}. Optimistic Concurrency Control~\cite{kung1981optimistic} avoids read-phase locking by validating read sets at commit time, at the cost of aborting non-cyclic read-write conflicts. Berenson et al.~\cite{berenson1995critique} identified Snapshot Isolation and its vulnerability to write skew; Fekete et al.~\cite{fekete2005making} characterized dangerous \texttt{rw}-antidependency structures, enabling Cahill et al.~\cite{cahill2008serializable,cahill2009serializable} to introduce Serializable Snapshot Isolation (SSI), later deployed in PostgreSQL~\cite{ports2012serializable}. \sys{} extends SSI beyond a single relational engine to heterogeneous SQL, Git/FS, and REST/MCP tool adapters while replacing blind aborts with cost-aware semantic resolution.
+
+\paragraph{Commutativity, CRDTs, and Operational Transformation.}
+Weihl~\cite{weihl1988commutativity} showed how operation commutativity increases concurrency for abstract data types, and Herlihy and Wing~\cite{herlihy1990linearizability} formalized linearizability for concurrent objects. Conflict-Free Replicated Data Types (CRDTs)~\cite{shapiro2011crdt} and Operational Transformation~\cite{ellis1989concurrency} achieve convergence without coordination for specific data structures, but cannot enforce arbitrary cross-object invariants such as joint SQL+REST budget caps or on-call coverage floors. \sys{} embeds commutativity (Tier~1) and structural merging (Tier~2) inside a serializable transaction coordinator that strictly enforces cross-state invariants.
+
+\paragraph{Tool-Using and Multi-Agent LLM Frameworks.}
+ReAct~\cite{yao2023react} and Toolformer~\cite{schick2023toolformer} established tool-calling loops for single agents, while AutoGen~\cite{wu2023autogen} and MetaGPT~\cite{hong2024metagpt} orchestrate collaborating multi-agent teams, and SWE-bench~\cite{jimenez2024swebench} evaluates repository-level agent editing. These frameworks focus on prompt routing, role specialization, and conversation graphs, leaving concurrent state mutation largely uncoordinated. \sys{} is orthogonal and complementary: it acts as a drop-in transactional runtime beneath any multi-agent orchestrator.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+As autonomous agents transition from single-threaded assistants to parallel teams mutating shared databases, codebases, and APIs, concurrency control becomes a first-class reliability and cost bottleneck. \sys{} demonstrates that cross-state Serializable Snapshot Isolation paired with cost-aware three-tier semantic conflict resolution resolves both halves of the dilemma: it guarantees 0.0\% silent corruption and 0.0\% write-skew violations across heterogeneous SQL, Git/FS, and REST/MCP backends while avoiding the token-burning abort loops of classical \texttt{OCC} and \texttt{SSI}. On \bench{} at $N=16$ parallel agents, \sys{} delivers 3.1$\times$ higher throughput, 100\% task completion, and a 99.3\% reduction in token waste per committed task. The complete runtime, test suite, and benchmark harness are available at \url{https://github.com/sushovan-gh/agent-mvcc}.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}
