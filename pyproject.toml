@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-mvcc"
+version = "0.1.0"
+description = "Serializable Multi-Agent Concurrency Control and Semantic Conflict Resolution Runtime"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Sushovan Mandal", email = "122655209+sushovan-gh@users.noreply.github.com" },
+]
+license = { text = "Apache-2.0" }
+dependencies = [
+    "duckdb>=1.0.0",
+    "sqlglot>=25.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
