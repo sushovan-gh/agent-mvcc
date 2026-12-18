@@ -186,6 +186,21 @@ class GitFSAdapter(StateAdapter):
                         )
                         txn.write_set.add(op)
                         self.stage_write(txn.txn_id, op)
+                    # Register a file-level shadow write key so SI/OCC/SSI detect whole-file ww conflicts
+                    file_shadow = WriteOp(
+                        key=ResourceKey(adapter=self.name, resource=rel_path, subkey=None),
+                        kind=WriteOpKind.AST_PATCH,
+                        payload={
+                            "rel_path": rel_path,
+                            "base_content": base_content,
+                            "new_content": content,
+                            "changed_symbols": changed,
+                        },
+                        base_version=txn.start_ts,
+                        metadata={"primary": False, "shadow": True},
+                    )
+                    txn.write_set.add(file_shadow)
+                    self.stage_write(txn.txn_id, file_shadow)
                     return
             except SyntaxError:
                 pass
@@ -291,9 +306,13 @@ class GitFSAdapter(StateAdapter):
 
     def restore_version(self, version: SnapshotVersion) -> None:
         with self._lock:
-            if version not in self._snapshots:
+            candidates = [v for v in self._snapshots if v <= version]
+            if not candidates:
                 return
-            snap = self._snapshots[version]
+            target = max(candidates)
+            for v in [k for k in self._snapshots if k > target]:
+                del self._snapshots[v]
+            snap = self._snapshots[target]
             # Remove files not in snap
             for p in list(self.base_dir.rglob("*")):
                 if p.is_file() and ".git" not in p.parts:
@@ -304,7 +323,7 @@ class GitFSAdapter(StateAdapter):
                 dest = self.base_dir / rel
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_text(content, encoding="utf-8")
-            self.current_version = version
+            self.current_version = target
 
     def current_state_hash(self) -> str:
         with self._lock:

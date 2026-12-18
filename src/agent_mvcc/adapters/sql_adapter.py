@@ -142,6 +142,7 @@ class DuckDBSQLAdapter(StateAdapter):
             SnapshotVersion(0): {}
         }
         self._txn_conns: dict[TxnId, duckdb.DuckDBPyConnection] = {}
+        self._conn_pool: list[duckdb.DuckDBPyConnection] = []
         self._staged_ops: dict[TxnId, list[WriteOp]] = {}
 
     def initialize(self, statements: list[str]) -> None:
@@ -184,10 +185,14 @@ class DuckDBSQLAdapter(StateAdapter):
         return snap
 
     def _hydrate_conn(self, version: SnapshotVersion) -> duckdb.DuckDBPyConnection:
-        conn = duckdb.connect(":memory:")
+        reused = bool(self._conn_pool)
+        conn = self._conn_pool.pop() if reused else duckdb.connect(":memory:")
         snap = self._snapshots.get(version, self._snapshots[self.current_version])
         for tname, ddl in self._table_ddls.items():
-            conn.execute(ddl)
+            if reused:
+                conn.execute(f"DELETE FROM {tname}")
+            else:
+                conn.execute(ddl)
             rows = snap.get(tname, [])
             if rows:
                 placeholders = ", ".join(["?"] * len(rows[0]))
@@ -265,26 +270,26 @@ class DuckDBSQLAdapter(StateAdapter):
     def simulate_ops_on_latest(
         self, ops: list[WriteOp]
     ) -> tuple[bool, Optional[str]]:
-        """Test executing SQL WriteOps against a scratch copy of the latest committed state."""
+        """Test executing SQL WriteOps against the latest committed state using a rollback txn."""
         with self._lock:
-            scratch = self._hydrate_conn(self.current_version)
+            self._canonical.execute("BEGIN TRANSACTION")
             try:
                 for op in ops:
                     if op.metadata.get("shadow"):
                         continue
                     if op.kind == WriteOpKind.SQL_STMT:
-                        scratch.execute(op.payload["sql"], op.payload.get("params", []))
+                        self._canonical.execute(op.payload["sql"], op.payload.get("params", []))
                         inv_sql = op.metadata.get("invariant_sql")
                         inv_fn = op.metadata.get("invariant_check")
                         if inv_sql and inv_fn is not None:
-                            res = scratch.execute(inv_sql).fetchall()
+                            res = self._canonical.execute(inv_sql).fetchall()
                             if not inv_fn(res):
                                 return False, f"SQL invariant failed after rebase: {inv_sql}"
                 return True, None
             except Exception as exc:
                 return False, str(exc)
             finally:
-                scratch.close()
+                self._canonical.execute("ROLLBACK")
 
     def get_committed_delta(
         self, since_version: SnapshotVersion, keys: list[ResourceKey]
@@ -312,17 +317,25 @@ class DuckDBSQLAdapter(StateAdapter):
         commit_version: SnapshotVersion,
     ) -> None:
         with self._lock:
-            # Verify on scratch first for atomicity
-            ok, err = self.simulate_ops_on_latest(ops)
-            if not ok:
-                raise RuntimeError(f"SQL validation failed: {err}")
-            for op in ops:
-                if op.metadata.get("shadow"):
-                    continue
-                if op.kind == WriteOpKind.SQL_STMT:
-                    self._canonical.execute(
-                        op.payload["sql"], op.payload.get("params", [])
-                    )
+            self._canonical.execute("BEGIN TRANSACTION")
+            try:
+                for op in ops:
+                    if op.metadata.get("shadow"):
+                        continue
+                    if op.kind == WriteOpKind.SQL_STMT:
+                        self._canonical.execute(
+                            op.payload["sql"], op.payload.get("params", [])
+                        )
+                        inv_sql = op.metadata.get("invariant_sql")
+                        inv_fn = op.metadata.get("invariant_check")
+                        if inv_sql and inv_fn is not None:
+                            res = self._canonical.execute(inv_sql).fetchall()
+                            if not inv_fn(res):
+                                raise RuntimeError(f"SQL invariant failed: {inv_sql}")
+                self._canonical.execute("COMMIT")
+            except Exception as exc:
+                self._canonical.execute("ROLLBACK")
+                raise RuntimeError(f"SQL validation failed: {exc}") from exc
             self.current_version = commit_version
             self._snapshots[commit_version] = self._capture_snapshot(self._canonical)
             self._cleanup_txn(txn_id)
@@ -334,16 +347,23 @@ class DuckDBSQLAdapter(StateAdapter):
     def _cleanup_txn(self, txn_id: TxnId) -> None:
         conn = self._txn_conns.pop(txn_id, None)
         if conn is not None:
-            conn.close()
+            if len(self._conn_pool) < 32 and self._table_ddls:
+                self._conn_pool.append(conn)
+            else:
+                conn.close()
         self._staged_ops.pop(txn_id, None)
 
     def restore_version(self, version: SnapshotVersion) -> None:
         with self._lock:
-            if version not in self._snapshots:
+            candidates = [v for v in self._snapshots if v <= version]
+            if not candidates:
                 return
+            target = max(candidates)
+            for v in [k for k in self._snapshots if k > target]:
+                del self._snapshots[v]
+            self.current_version = target
             self._canonical.close()
-            self._canonical = self._hydrate_conn(version)
-            self.current_version = version
+            self._canonical = self._hydrate_conn(target)
 
     def query_committed(
         self, sql: str, params: Optional[list[Any]] = None

@@ -54,8 +54,14 @@ class TransactionCoordinator:
         self,
         mode: IsolationMode = IsolationMode.AGENT_MVCC,
         cost_config: Optional[CostConfig] = None,
+        enable_tier1: bool = True,
+        enable_tier2: bool = True,
+        enable_tier3: bool = True,
     ) -> None:
         self.mode = mode
+        self.enable_tier1 = enable_tier1
+        self.enable_tier2 = enable_tier2
+        self.enable_tier3 = enable_tier3
         self.current_version: SnapshotVersion = SnapshotVersion(0)
         self.adapters: dict[str, StateAdapter] = {}
         self.ssi_graph = SSIGraph()
@@ -138,13 +144,14 @@ class TransactionCoordinator:
         for op in ops:
             ops_by_adapter.setdefault(op.key.adapter, []).append(op)
 
-        applied_adapters: list[StateAdapter] = []
+        applied_adapters: list[tuple[StateAdapter, SnapshotVersion]] = []
         try:
             for name, adapter in self.adapters.items():
                 adapter_ops = ops_by_adapter.get(name, [])
                 if adapter_ops:
+                    adapter_prev = adapter.current_version
                     adapter.validate_and_apply(txn.txn_id, adapter_ops, next_version)
-                    applied_adapters.append(adapter)
+                    applied_adapters.append((adapter, adapter_prev))
                 else:
                     # Keep non-mutated adapters aligned in version / clean up txn handle
                     adapter.rollback(txn.txn_id)
@@ -152,15 +159,15 @@ class TransactionCoordinator:
             if check_invariants:
                 violated = self._check_invariants(txn)
                 if violated:
-                    for adapter in applied_adapters:
-                        adapter.restore_version(prev_version)
+                    for adapter, adapter_prev in applied_adapters:
+                        adapter.restore_version(adapter_prev)
                     return False, None, violated, f"Invariant(s) violated: {', '.join(violated)}"
 
             self.current_version = next_version
             return True, next_version, [], None
         except Exception as exc:
-            for adapter in applied_adapters:
-                adapter.restore_version(prev_version)
+            for adapter, adapter_prev in applied_adapters:
+                adapter.restore_version(adapter_prev)
             return False, None, [], str(exc)
 
     def _detect_conflicts(
@@ -347,74 +354,81 @@ class TransactionCoordinator:
             violated_invariants: list[str] = []
 
             # Tier 1: Algebraic Commutativity
-            t1 = self._tier1.try_resolve(
-                txn.write_set.ops, concurrent_committed_ops, conflicts
-            )
-            if t1.resolved:
-                ok, new_ver, violated, _ = self._apply_atomically(
-                    txn, t1.merged_ops, check_invariants=True
+            if self.enable_tier1:
+                t1 = self._tier1.try_resolve(
+                    txn.write_set.ops, concurrent_committed_ops, conflicts
                 )
-                if ok and new_ver is not None:
-                    return self._finalize_commit(
-                        txn,
-                        new_ver,
-                        ResolutionTier.TIER1_COMMUTATIVE,
-                        conflicts,
-                        t0,
+                if t1.resolved:
+                    ok, new_ver, violated, _ = self._apply_atomically(
+                        txn, t1.merged_ops, check_invariants=True
                     )
-                violated_invariants.extend(violated)
+                    if ok and new_ver is not None:
+                        return self._finalize_commit(
+                            txn,
+                            new_ver,
+                            ResolutionTier.TIER1_COMMUTATIVE,
+                            conflicts,
+                            t0,
+                        )
+                    violated_invariants.extend(violated)
 
             # Tier 2: Deterministic AST / SQL / JSON Rebase
-            t2 = self._tier2.try_resolve(
-                txn.write_set.ops,
-                concurrent_committed_ops,
-                conflicts,
-                self.adapters,
-                txn.start_ts,
-            )
-            if t2.resolved:
-                ok, new_ver, violated, _ = self._apply_atomically(
-                    txn, t2.rebased_ops, check_invariants=True
+            if self.enable_tier2:
+                t2 = self._tier2.try_resolve(
+                    txn.write_set.ops,
+                    concurrent_committed_ops,
+                    conflicts,
+                    self.adapters,
+                    txn.start_ts,
                 )
-                if ok and new_ver is not None:
-                    return self._finalize_commit(
-                        txn,
-                        new_ver,
-                        ResolutionTier.TIER2_REBASE,
-                        conflicts,
-                        t0,
+                if t2.resolved:
+                    ok, new_ver, violated, _ = self._apply_atomically(
+                        txn, t2.rebased_ops, check_invariants=True
                     )
-                violated_invariants.extend(violated)
+                    if ok and new_ver is not None:
+                        txn.write_set = WriteSet(ops=t2.rebased_ops)
+                        return self._finalize_commit(
+                            txn,
+                            new_ver,
+                            ResolutionTier.TIER2_REBASE,
+                            conflicts,
+                            t0,
+                        )
+                    violated_invariants.extend(violated)
 
             # Tier 3: Minimal-Context Re-plan
-            t3 = self._tier3.try_replan(
-                txn_id=txn.txn_id,
-                start_ts=txn.start_ts,
-                latest_version=self.current_version,
-                conflicts=conflicts,
-                adapters=self.adapters,
-                replan_callback=txn.replan_callback,
-                max_token_budget=self.cost_model.config.max_replan_token_budget,
-                violated_invariants=violated_invariants,
-            )
-            if t3.resolved:
-                ok, new_ver, violated, err = self._apply_atomically(
-                    txn, t3.revised_ops, check_invariants=True
+            replan_tokens_used = 0
+            abort_msg = "; ".join(c.detail for c in conflicts)
+            if self.enable_tier3:
+                t3 = self._tier3.try_replan(
+                    txn_id=txn.txn_id,
+                    start_ts=txn.start_ts,
+                    latest_version=self.current_version,
+                    conflicts=conflicts,
+                    adapters=self.adapters,
+                    replan_callback=txn.replan_callback,
+                    max_token_budget=self.cost_model.config.max_replan_token_budget,
+                    violated_invariants=violated_invariants,
                 )
-                if ok and new_ver is not None:
-                    # Update txn.write_set to reflect the actually committed revised ops
-                    txn.write_set = WriteSet(ops=t3.revised_ops)
-                    return self._finalize_commit(
-                        txn,
-                        new_ver,
-                        ResolutionTier.TIER3_REPLAN,
-                        conflicts,
-                        t0,
-                        replan_tokens_used=t3.replan_tokens_used,
+                replan_tokens_used = t3.replan_tokens_used
+                if t3.resolved:
+                    ok, new_ver, violated, err = self._apply_atomically(
+                        txn, t3.revised_ops, check_invariants=True
                     )
-                abort_msg = err or f"Re-planned ops violated invariants: {violated}"
-            else:
-                abort_msg = t3.reason
+                    if ok and new_ver is not None:
+                        # Update txn.write_set to reflect the actually committed revised ops
+                        txn.write_set = WriteSet(ops=t3.revised_ops)
+                        return self._finalize_commit(
+                            txn,
+                            new_ver,
+                            ResolutionTier.TIER3_REPLAN,
+                            conflicts,
+                            t0,
+                            replan_tokens_used=t3.replan_tokens_used,
+                        )
+                    abort_msg = err or f"Re-planned ops violated invariants: {violated}"
+                else:
+                    abort_msg = t3.reason
 
             # Final fallback: Abort cleanly
             self._rollback_txn(txn)
@@ -426,7 +440,7 @@ class TransactionCoordinator:
                 resolution_tier=ResolutionTier.ABORT,
                 conflicts_detected=conflicts,
                 latency_ms=(time.perf_counter() - t0) * 1000.0,
-                replan_tokens_used=t3.replan_tokens_used,
+                replan_tokens_used=replan_tokens_used,
                 abort_reason=abort_msg,
             )
 

@@ -312,8 +312,13 @@ class RestMCPAdapter(StateAdapter):
 
     def restore_version(self, version: SnapshotVersion) -> None:
         with self._lock:
-            if version in self._snapshots:
-                self.current_version = version
+            candidates = [v for v in self._snapshots if v <= version]
+            if not candidates:
+                return
+            target = max(candidates)
+            for v in [k for k in self._snapshots if k > target]:
+                del self._snapshots[v]
+            self.current_version = target
 
     def current_state_hash(self) -> str:
         with self._lock:

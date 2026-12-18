@@ -1,0 +1,7246 @@
+{
+  "metadata": {
+    "benchmark": "MultiAgent-CrossState-Bench",
+    "timestamp_utc": "2026-12-18T01:16:13.239130+00:00",
+    "python_version": "3.12.14",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+    "agent_counts": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "workflows_per_family": 24,
+    "workflows_per_sweep": 120,
+    "families": [
+      "budget_fulfillment",
+      "codebase_refactor",
+      "telemetry_rollout",
+      "oncall_handoff",
+      "mixed_enterprise"
+    ],
+    "token_cost_model": {
+      "tokens_per_step": 800,
+      "family_steps": {
+        "budget_fulfillment": 5,
+        "codebase_refactor": 6,
+        "telemetry_rollout": 4,
+        "oncall_handoff": 5,
+        "mixed_enterprise": 5
+      },
+      "replan_response_tokens": 64,
+      "max_retries": 2,
+      "tier1_extra_tokens": 0,
+      "tier2_extra_tokens": 0
+    }
+  },
+  "overall": [
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 240,
+      "silent_corruption_rate_pct": {
+        "mean": 41.66666666666667,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 42.857142857142854,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 75.28472929236294,
+        "std": 0.930615838520442
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.8293280043289997,
+        "std": 0.010281019102470701
+      },
+      "latency_p95_ms": {
+        "mean": 3.28876890198444,
+        "std": 0.08309535629861305
+      },
+      "latency_p99_ms": {
+        "mean": 3.617162850714521,
+        "std": 0.12476033879321399
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 720,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 2
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 240,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 42.857142857142854,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 71.87995575996638,
+        "std": 0.9654787486450114
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 71.66666666666667,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 1133.3333333333333,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.20541800283050785,
+        "std": 0.015841357603630084
+      },
+      "latency_p95_ms": {
+        "mean": 2.4534468172835893,
+        "std": 0.3818147243630556
+      },
+      "latency_p99_ms": {
+        "mean": 3.3739180435562353,
+        "std": 0.06578927778951711
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 720,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 204
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 77.92207792207793,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 22.07792207792208
+      },
+      "mode": "SI",
+      "num_agents": 2
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 240,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 68.74137867958117,
+        "std": 0.042493447005905884
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 2000.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.18221216790455705,
+        "std": 0.004186125105737005
+      },
+      "latency_p95_ms": {
+        "mean": 1.9796033969517643,
+        "std": 0.02291427877959401
+      },
+      "latency_p99_ms": {
+        "mean": 2.17512440023711,
+        "std": 0.041699606181367206
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 720,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 360
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 66.66666666666666,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 33.33333333333333
+      },
+      "mode": "OCC",
+      "num_agents": 2
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 240,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 68.06862609259457,
+        "std": 0.39887259305929273
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 53.333333333333336,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 1866.6666666666667,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.23313416265106449,
+        "std": 0.029289868601585237
+      },
+      "latency_p95_ms": {
+        "mean": 2.0087941493936037,
+        "std": 0.03011979079489818
+      },
+      "latency_p99_ms": {
+        "mean": 2.2101565897173714,
+        "std": 0.03287918583677595
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 720,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 336
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 68.18181818181817,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 31.818181818181817
+      },
+      "mode": "SSI",
+      "num_agents": 2
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 240,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 74.00094813550571,
+        "std": 0.5401414009883786
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 46.125,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.2377420037713212,
+        "std": 0.03978030815412604
+      },
+      "latency_p95_ms": {
+        "mean": 5.3121066838987945,
+        "std": 0.08642616100944887
+      },
+      "latency_p99_ms": {
+        "mean": 5.663746499534074,
+        "std": 0.1729405082763322
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 384,
+        "TIER1_COMMUTATIVE": 54,
+        "TIER2_REBASE": 132,
+        "TIER3_REPLAN": 150,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 53.333333333333336,
+        "TIER1_COMMUTATIVE": 7.5,
+        "TIER2_REBASE": 18.333333333333332,
+        "TIER3_REPLAN": 20.833333333333336,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 2
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 480,
+      "silent_corruption_rate_pct": {
+        "mean": 58.333333333333336,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 63.095238095238095,
+        "std": 2.0619652471058134
+      },
+      "throughput_txns_per_sec": {
+        "mean": 77.94236447275925,
+        "std": 0.5383278229936438
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.0108450005645864,
+        "std": 0.028528685768484725
+      },
+      "latency_p95_ms": {
+        "mean": 5.3460791003696295,
+        "std": 0.07184219858464093
+      },
+      "latency_p99_ms": {
+        "mean": 6.438330216284763,
+        "std": 0.05680434620539073
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1440,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 4
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 480,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 63.69047619047619,
+        "std": 3.7172607133323847
+      },
+      "throughput_txns_per_sec": {
+        "mean": 65.637429958302,
+        "std": 1.1859238287507043
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 49.166666666666664,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 91.875,
+        "std": 0.5511981898051239
+      },
+      "token_waste_per_committed_task": {
+        "mean": 3579.9805016212813,
+        "std": 60.08571577217935
+      },
+      "latency_p50_ms": {
+        "mean": 0.3414578313822858,
+        "std": 0.010747536504854152
+      },
+      "latency_p95_ms": {
+        "mean": 4.43978228746952,
+        "std": 0.17299177954125292
+      },
+      "latency_p99_ms": {
+        "mean": 5.614053214521849,
+        "std": 0.1622602346810218
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1323,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1201
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 52.41724314580726,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 47.58275685419274
+      },
+      "mode": "SI",
+      "num_agents": 4
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 480,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 55.063683660551085,
+        "std": 0.9794715684249273
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 82.56944444444444,
+        "std": 0.31823442326082896
+      },
+      "token_waste_per_committed_task": {
+        "mean": 6377.234593887479,
+        "std": 54.43895360184513
+      },
+      "latency_p50_ms": {
+        "mean": 0.2940188326950495,
+        "std": 0.005047585921984646
+      },
+      "latency_p95_ms": {
+        "mean": 3.117647566250524,
+        "std": 0.052007374496555826
+      },
+      "latency_p99_ms": {
+        "mean": 5.186040366825181,
+        "std": 0.042991194554554656
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1189,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1911
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 38.35500783175202,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 61.64499216824798
+      },
+      "mode": "OCC",
+      "num_agents": 4
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 480,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 55.38367239745585,
+        "std": 0.8315468729427231
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 30.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 82.15277777777777,
+        "std": 0.5242940580049088
+      },
+      "token_waste_per_committed_task": {
+        "mean": 6177.0497471322915,
+        "std": 53.04606665436514
+      },
+      "latency_p50_ms": {
+        "mean": 0.33372333079266053,
+        "std": 0.007406698992483917
+      },
+      "latency_p95_ms": {
+        "mean": 3.1585750490194173,
+        "std": 0.3172461913067647
+      },
+      "latency_p99_ms": {
+        "mean": 5.109521355965019,
+        "std": 0.03199736936084505
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1183,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1845
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 39.06857352401907,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 60.93142647598093
+      },
+      "mode": "SSI",
+      "num_agents": 4
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 480,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 72.10997011275482,
+        "std": 0.6796498898848596
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 82.27916666666667,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.9856998333125375,
+        "std": 0.05833560692902251
+      },
+      "latency_p95_ms": {
+        "mean": 11.526746047214447,
+        "std": 0.3950918285799752
+      },
+      "latency_p99_ms": {
+        "mean": 13.86919630662305,
+        "std": 0.5482406543700734
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 432,
+        "TIER1_COMMUTATIVE": 162,
+        "TIER2_REBASE": 396,
+        "TIER3_REPLAN": 450,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 30.0,
+        "TIER1_COMMUTATIVE": 11.25,
+        "TIER2_REBASE": 27.500000000000004,
+        "TIER3_REPLAN": 31.25,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 4
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 960,
+      "silent_corruption_rate_pct": {
+        "mean": 58.333333333333336,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 78.57142857142857,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 77.26482424694308,
+        "std": 0.5880007799386705
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.5283548345905729,
+        "std": 0.03859180061262489
+      },
+      "latency_p95_ms": {
+        "mean": 11.357066014655476,
+        "std": 0.2651340606032723
+      },
+      "latency_p99_ms": {
+        "mean": 12.696914457677241,
+        "std": 0.22536650264851665
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 2880,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 8
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 960,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 67.85714285714286,
+        "std": 6.43848442047141
+      },
+      "throughput_txns_per_sec": {
+        "mean": 45.87519611794294,
+        "std": 0.5089258376635051
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 37.916666666666664,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 67.46527777777779,
+        "std": 0.33484898475670694
+      },
+      "token_waste_per_committed_task": {
+        "mean": 8244.54714629512,
+        "std": 118.51750217810999
+      },
+      "latency_p50_ms": {
+        "mean": 2.0989629992982373,
+        "std": 0.019543520668039677
+      },
+      "latency_p95_ms": {
+        "mean": 10.536904938635415,
+        "std": 0.050795589053761525
+      },
+      "latency_p99_ms": {
+        "mean": 13.260074959446985,
+        "std": 0.1922550588219003
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1943,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 4016
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 32.60710517231341,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 67.39289482768659
+      },
+      "mode": "SI",
+      "num_agents": 8
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 960,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 32.3055951392387,
+        "std": 1.3096805783381447
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 12.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 53.020833333333336,
+        "std": 0.9081039465709775
+      },
+      "token_waste_per_committed_task": {
+        "mean": 15105.799785570118,
+        "std": 330.21002916172364
+      },
+      "latency_p50_ms": {
+        "mean": 2.097246501458964,
+        "std": 0.12871281363814682
+      },
+      "latency_p95_ms": {
+        "mean": 13.694012467506885,
+        "std": 0.42891967325025365
+      },
+      "latency_p99_ms": {
+        "mean": 20.385375887029436,
+        "std": 0.8363332371642106
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1527,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 5776
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 20.909175931242743,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 79.09082406875726
+      },
+      "mode": "OCC",
+      "num_agents": 8
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 960,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 31.57520046611534,
+        "std": 0.15994371936836396
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 18.333333333333332,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 52.5,
+        "std": 0.2755990949025566
+      },
+      "token_waste_per_committed_task": {
+        "mean": 14851.216495136121,
+        "std": 121.80512103969154
+      },
+      "latency_p50_ms": {
+        "mean": 2.2717315005138516,
+        "std": 0.005357859730279999
+      },
+      "latency_p95_ms": {
+        "mean": 13.960470650393589,
+        "std": 0.1405094270748461
+      },
+      "latency_p99_ms": {
+        "mean": 20.118830767363146,
+        "std": 0.31575422251505625
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1512,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 5624
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 21.188460045921204,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 78.8115399540788
+      },
+      "mode": "SSI",
+      "num_agents": 8
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 960,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 71.618946632392,
+        "std": 0.22508572138414648
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 117.12291666666667,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 4.3857685062297,
+        "std": 0.014515103612867867
+      },
+      "latency_p95_ms": {
+        "mean": 22.4514376296914,
+        "std": 0.07093551356039474
+      },
+      "latency_p99_ms": {
+        "mean": 25.712789183744455,
+        "std": 0.4704241068218466
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 528,
+        "TIER1_COMMUTATIVE": 378,
+        "TIER2_REBASE": 924,
+        "TIER3_REPLAN": 1050,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 18.333333333333332,
+        "TIER1_COMMUTATIVE": 13.125,
+        "TIER2_REBASE": 32.083333333333336,
+        "TIER3_REPLAN": 36.45833333333333,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 8
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 1920,
+      "silent_corruption_rate_pct": {
+        "mean": 58.333333333333336,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 78.57142857142857,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 73.5872812545779,
+        "std": 1.4283018809038306
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 3.074816668231506,
+        "std": 0.13390907852220904
+      },
+      "latency_p95_ms": {
+        "mean": 23.832970229947627,
+        "std": 0.3982944422166842
+      },
+      "latency_p99_ms": {
+        "mean": 27.063071469262162,
+        "std": 0.4158996272876306
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 5760,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 16
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 1920,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 69.64285714285714,
+        "std": 3.5714285714285694
+      },
+      "throughput_txns_per_sec": {
+        "mean": 37.573217758747845,
+        "std": 0.021208883943490343
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 32.29166666666667,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 56.44097222222222,
+        "std": 0.46681700207461246
+      },
+      "token_waste_per_committed_task": {
+        "mean": 11692.128171570097,
+        "std": 218.48168500120474
+      },
+      "latency_p50_ms": {
+        "mean": 6.73455933186536,
+        "std": 0.1099197433803373
+      },
+      "latency_p95_ms": {
+        "mean": 24.35695236272295,
+        "std": 0.16382478733307754
+      },
+      "latency_p99_ms": {
+        "mean": 30.070217902054235,
+        "std": 0.3613554147274691
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 3251,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 9509
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 25.47936648173367,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 74.52063351826632
+      },
+      "mode": "SI",
+      "num_agents": 16
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 1920,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 22.058239073817106,
+        "std": 0.4461567119211024
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 6.25,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 37.41319444444444,
+        "std": 0.3467879228374694
+      },
+      "token_waste_per_committed_task": {
+        "mean": 25134.56092500641,
+        "std": 254.65649271537248
+      },
+      "latency_p50_ms": {
+        "mean": 6.496528330899309,
+        "std": 0.17708148039022828
+      },
+      "latency_p95_ms": {
+        "mean": 42.5650740857236,
+        "std": 1.152559325514786
+      },
+      "latency_p99_ms": {
+        "mean": 62.8129700262798,
+        "std": 2.5259619993052462
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 2155,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 13549
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 13.72257248700383,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 86.27742751299617
+      },
+      "mode": "OCC",
+      "num_agents": 16
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 1920,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 21.879776821808534,
+        "std": 0.3376797173543198
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 12.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 38.333333333333336,
+        "std": 0.6889977372564056
+      },
+      "token_waste_per_committed_task": {
+        "mean": 23750.721167916432,
+        "std": 514.2894862712369
+      },
+      "latency_p50_ms": {
+        "mean": 7.201268837282744,
+        "std": 0.19116504106154
+      },
+      "latency_p95_ms": {
+        "mean": 43.41558692419006,
+        "std": 0.29249166407835714
+      },
+      "latency_p99_ms": {
+        "mean": 63.48822592097955,
+        "std": 0.2806339812683314
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 2208,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 13110
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 14.414560159701278,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 85.58543984029872
+      },
+      "mode": "SSI",
+      "num_agents": 16
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 1920,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 68.35618996706505,
+        "std": 0.7695038435533427
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 175.06927083333332,
+        "std": 0.28532398510410883
+      },
+      "latency_p50_ms": {
+        "mean": 11.111015002825297,
+        "std": 0.0259968761701007
+      },
+      "latency_p95_ms": {
+        "mean": 48.23552499534949,
+        "std": 0.9630401384866154
+      },
+      "latency_p99_ms": {
+        "mean": 57.525899369939,
+        "std": 0.3072897356758494
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 720,
+        "TIER1_COMMUTATIVE": 810,
+        "TIER2_REBASE": 1980,
+        "TIER3_REPLAN": 2250,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 12.5,
+        "TIER1_COMMUTATIVE": 14.0625,
+        "TIER2_REBASE": 34.375,
+        "TIER3_REPLAN": 39.0625,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 16
+    }
+  ],
+  "by_family": [
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 55.61154386299567,
+        "std": 1.525009512469824
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.6338746596981462,
+        "std": 0.06524692477424528
+      },
+      "latency_p95_ms": {
+        "mean": 2.1995915507432073,
+        "std": 0.20311613456739966
+      },
+      "latency_p99_ms": {
+        "mean": 2.588638807501412,
+        "std": 0.6434717222619616
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 2,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 1235.5266323312026,
+        "std": 25.536795791357292
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.2708991693604427,
+        "std": 0.01492502075026674
+      },
+      "latency_p95_ms": {
+        "mean": 0.36592130175752874,
+        "std": 0.018955466839891272
+      },
+      "latency_p99_ms": {
+        "mean": 0.43055310976342304,
+        "std": 0.06318547843891563
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 2,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 60.87885064050653,
+        "std": 1.259518844983618
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.037062830718544625,
+        "std": 0.0012616682458072804
+      },
+      "latency_p95_ms": {
+        "mean": 1.5432308520151612,
+        "std": 0.04747520467101675
+      },
+      "latency_p99_ms": {
+        "mean": 2.1471664860534183,
+        "std": 0.8220570978827683
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 2,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 53.08794924755112,
+        "std": 0.19183476713850717
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.839827166501588,
+        "std": 0.021941384012739013
+      },
+      "latency_p95_ms": {
+        "mean": 3.466463964044427,
+        "std": 0.13101788109428533
+      },
+      "latency_p99_ms": {
+        "mean": 3.686142420046963,
+        "std": 0.17327581937474393
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 2,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 33.33333333333333,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 80.99816689860712,
+        "std": 2.392365961755405
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.6835955039908489,
+        "std": 0.03548962887666513
+      },
+      "latency_p95_ms": {
+        "mean": 3.2593731305193305,
+        "std": 0.48614264632862786
+      },
+      "latency_p99_ms": {
+        "mean": 3.60831147559414,
+        "std": 0.297646707174044
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 2,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 53.210663917045174,
+        "std": 0.917676295437127
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 75.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 1000.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.455099166681369,
+        "std": 0.07342623935625793
+      },
+      "latency_p95_ms": {
+        "mean": 2.046033150933605,
+        "std": 0.18313598010323187
+      },
+      "latency_p99_ms": {
+        "mean": 2.3614944137807456,
+        "std": 0.07683768929348658
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 36
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 80.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 20.0
+      },
+      "mode": "SI",
+      "num_agents": 2,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 672.5896607756483,
+        "std": 16.5922910154337
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 2400.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.18162500055041164,
+        "std": 0.004457722470938794
+      },
+      "latency_p95_ms": {
+        "mean": 0.3793511289889769,
+        "std": 0.026590682260364398
+      },
+      "latency_p99_ms": {
+        "mean": 0.5386031824552171,
+        "std": 0.21141509251494325
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 72
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 66.66666666666666,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 33.33333333333333
+      },
+      "mode": "SI",
+      "num_agents": 2,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 55.9754244220905,
+        "std": 0.8871357232584034
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 1600.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.05589366871087501,
+        "std": 0.0017974934724236328
+      },
+      "latency_p95_ms": {
+        "mean": 1.4478368029813282,
+        "std": 0.031988605287648283
+      },
+      "latency_p99_ms": {
+        "mean": 1.6166863705924102,
+        "std": 0.1012397072610457
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 72
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 66.66666666666666,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 33.33333333333333
+      },
+      "mode": "SI",
+      "num_agents": 2,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 53.28835634892052,
+        "std": 0.8063344680165018
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.8125103330627705,
+        "std": 0.03049708709741139
+      },
+      "latency_p95_ms": {
+        "mean": 3.39867908138937,
+        "std": 0.08086108402009319
+      },
+      "latency_p99_ms": {
+        "mean": 3.5188459327522046,
+        "std": 0.15285751766826128
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "SI",
+      "num_agents": 2,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 79.06600062165442,
+        "std": 0.3045285633145304
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 83.33333333333334,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 666.6666666666666,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.3331735026440583,
+        "std": 0.040198578787379244
+      },
+      "latency_p95_ms": {
+        "mean": 2.0332531688230424,
+        "std": 0.06488084750190448
+      },
+      "latency_p99_ms": {
+        "mean": 2.226741031578665,
+        "std": 0.14988220058090063
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 24
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 85.71428571428571,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 14.285714285714285
+      },
+      "mode": "SI",
+      "num_agents": 2,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 51.57361047899855,
+        "std": 0.2120208766739395
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 2000.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.6385678328418484,
+        "std": 0.036121051129283765
+      },
+      "latency_p95_ms": {
+        "mean": 1.949954630739133,
+        "std": 0.06785834578065325
+      },
+      "latency_p99_ms": {
+        "mean": 2.198041091954415,
+        "std": 0.056902796037349476
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 72
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 66.66666666666666,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 33.33333333333333
+      },
+      "mode": "OCC",
+      "num_agents": 2,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 687.4962055098013,
+        "std": 3.968709396492227
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 2400.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.1769873318456424,
+        "std": 0.0020096390607415603
+      },
+      "latency_p95_ms": {
+        "mean": 0.3696169032385418,
+        "std": 0.007175303191755378
+      },
+      "latency_p99_ms": {
+        "mean": 0.3935929729777855,
+        "std": 0.02318771494923862
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 72
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 66.66666666666666,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 33.33333333333333
+      },
+      "mode": "OCC",
+      "num_agents": 2,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 56.58094511761209,
+        "std": 0.15842823054696806
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 1600.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.057826172754478954,
+        "std": 0.0018718983059936457
+      },
+      "latency_p95_ms": {
+        "mean": 1.4782038815610579,
+        "std": 0.011806813825267734
+      },
+      "latency_p99_ms": {
+        "mean": 1.641666387780183,
+        "std": 0.0903554022470169
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 72
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 66.66666666666666,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 33.33333333333333
+      },
+      "mode": "OCC",
+      "num_agents": 2,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 47.60309855332667,
+        "std": 0.2037191622200461
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 2000.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.7185999943952386,
+        "std": 0.043564483703181
+      },
+      "latency_p95_ms": {
+        "mean": 2.1164496007259004,
+        "std": 0.03288241259047213
+      },
+      "latency_p99_ms": {
+        "mean": 2.2843941021225573,
+        "std": 0.13468218846798985
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 72
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 66.66666666666666,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 33.33333333333333
+      },
+      "mode": "OCC",
+      "num_agents": 2,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 75.69800331567346,
+        "std": 0.42564828033702173
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 2000.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.05151183237709726,
+        "std": 0.002602017416486877
+      },
+      "latency_p95_ms": {
+        "mean": 1.9342120841126114,
+        "std": 0.02241839526625075
+      },
+      "latency_p99_ms": {
+        "mean": 2.1254603569104806,
+        "std": 0.07517075560905083
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 72
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 66.66666666666666,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 33.33333333333333
+      },
+      "mode": "OCC",
+      "num_agents": 2,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 51.36912235609159,
+        "std": 0.8886036300724717
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 2000.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.7414268378245955,
+        "std": 0.0397260777430581
+      },
+      "latency_p95_ms": {
+        "mean": 2.093698580332178,
+        "std": 0.05014097490252552
+      },
+      "latency_p99_ms": {
+        "mean": 2.3934748222624584,
+        "std": 0.21118873597013568
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 72
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 66.66666666666666,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 33.33333333333333
+      },
+      "mode": "SSI",
+      "num_agents": 2,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 679.0077355920504,
+        "std": 12.960199844156763
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 2400.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.18266933814932904,
+        "std": 0.0047423593685024246
+      },
+      "latency_p95_ms": {
+        "mean": 0.3809091824223288,
+        "std": 0.024509727883517126
+      },
+      "latency_p99_ms": {
+        "mean": 0.4624669696689431,
+        "std": 0.06300514311855553
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 72
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 66.66666666666666,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 33.33333333333333
+      },
+      "mode": "SSI",
+      "num_agents": 2,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 56.4864906466153,
+        "std": 0.5466021673126576
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 1600.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.06905883734968181,
+        "std": 0.001083261273001622
+      },
+      "latency_p95_ms": {
+        "mean": 1.4578289158331852,
+        "std": 0.03247876992065222
+      },
+      "latency_p99_ms": {
+        "mean": 1.65715978354759,
+        "std": 0.12084591915730772
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 72
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 66.66666666666666,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 33.33333333333333
+      },
+      "mode": "SSI",
+      "num_agents": 2,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 46.789654518852295,
+        "std": 0.6237406442653244
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 2000.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.760239834159923,
+        "std": 0.01904251167653018
+      },
+      "latency_p95_ms": {
+        "mean": 2.109780463312442,
+        "std": 0.06581193772004153
+      },
+      "latency_p99_ms": {
+        "mean": 2.2154019440737716,
+        "std": 0.0683903060990986
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 72
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 66.66666666666666,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 33.33333333333333
+      },
+      "mode": "SSI",
+      "num_agents": 2,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 74.49160662765972,
+        "std": 2.41680315031001
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 66.66666666666666,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 1333.3333333333333,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.20156933411878222,
+        "std": 0.04733940975393885
+      },
+      "latency_p95_ms": {
+        "mean": 1.991144429242316,
+        "std": 0.058844780287320576
+      },
+      "latency_p99_ms": {
+        "mean": 2.1594449289841577,
+        "std": 0.14544890500064922
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 48
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 75.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 25.0
+      },
+      "mode": "SSI",
+      "num_agents": 2,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 55.28171525301583,
+        "std": 0.8265408642538202
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 42.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 2.2695483324544816,
+        "std": 0.03248586984919078
+      },
+      "latency_p95_ms": {
+        "mean": 3.8391840799401202,
+        "std": 0.2580130228781121
+      },
+      "latency_p99_ms": {
+        "mean": 4.088146113790572,
+        "std": 0.21872744651924153
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 36,
+        "TIER3_REPLAN": 36,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 50.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 25.0,
+        "TIER3_REPLAN": 25.0,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 2,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 1027.1751161128966,
+        "std": 34.92488932562009
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 33.625,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.4321101611518922,
+        "std": 0.009864187744091231
+      },
+      "latency_p95_ms": {
+        "mean": 0.5447660684391545,
+        "std": 0.05501420643758728
+      },
+      "latency_p99_ms": {
+        "mean": 0.6185491333599203,
+        "std": 0.11017354071979603
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 54,
+        "TIER3_REPLAN": 18,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 50.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 37.5,
+        "TIER3_REPLAN": 12.5,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 2,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 61.2469153839378,
+        "std": 0.8004375153407897
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.10701299470383674,
+        "std": 0.0036170822284811942
+      },
+      "latency_p95_ms": {
+        "mean": 2.713259987164444,
+        "std": 0.02242159500360939
+      },
+      "latency_p99_ms": {
+        "mean": 2.8742292646590313,
+        "std": 0.08721116605157936
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 54,
+        "TIER2_REBASE": 18,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 50.0,
+        "TIER1_COMMUTATIVE": 37.5,
+        "TIER2_REBASE": 12.5,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 2,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 50.30395601610393,
+        "std": 0.25512182298166314
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 127.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 3.2617199976812117,
+        "std": 0.042881464200251705
+      },
+      "latency_p95_ms": {
+        "mean": 5.642878367749897,
+        "std": 0.13095035033279442
+      },
+      "latency_p99_ms": {
+        "mean": 5.8020412735641,
+        "std": 0.1495782051752554
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 72,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 50.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 50.0,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 2,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 48,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 81.34583911661109,
+        "std": 0.9025709707718698
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 28.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.4744486688869074,
+        "std": 0.048275230467315515
+      },
+      "latency_p95_ms": {
+        "mean": 4.980674652081992,
+        "std": 0.1211278027536092
+      },
+      "latency_p99_ms": {
+        "mean": 7.330207957371996,
+        "std": 3.530377834763841
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 96,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 24,
+        "TIER3_REPLAN": 24,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 66.66666666666666,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 16.666666666666664,
+        "TIER3_REPLAN": 16.666666666666664,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 2,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 29.166666666666668,
+        "std": 11.023963796102462
+      },
+      "throughput_txns_per_sec": {
+        "mean": 58.62781882777477,
+        "std": 0.3134444401190382
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.7628511729223344,
+        "std": 0.06375134806676176
+      },
+      "latency_p95_ms": {
+        "mean": 5.592819082570107,
+        "std": 0.1442422343491475
+      },
+      "latency_p99_ms": {
+        "mean": 5.942212603501199,
+        "std": 0.3153678004116464
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 288,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 4,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 1146.1330787230966,
+        "std": 14.091410749333443
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.4499044977516557,
+        "std": 0.008017742487220193
+      },
+      "latency_p95_ms": {
+        "mean": 0.7935624198580626,
+        "std": 0.011954716658398663
+      },
+      "latency_p99_ms": {
+        "mean": 0.8273459010524675,
+        "std": 0.03677644852980865
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 288,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 4,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 63.49584018979061,
+        "std": 0.4971928758189441
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.03835999814327806,
+        "std": 0.00048436423454470276
+      },
+      "latency_p95_ms": {
+        "mean": 3.985447833353343,
+        "std": 0.11625815492434209
+      },
+      "latency_p99_ms": {
+        "mean": 4.366802336880936,
+        "std": 0.0558853438367811
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 288,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 4,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 52.612899561165285,
+        "std": 0.2770776604596891
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 3.5597228270489722,
+        "std": 0.018636817391593185
+      },
+      "latency_p95_ms": {
+        "mean": 6.078987417519481,
+        "std": 0.5657537181898175
+      },
+      "latency_p99_ms": {
+        "mean": 6.922895186047147,
+        "std": 0.46852409166639025
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 288,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 4,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 66.66666666666666,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 54.166666666666664,
+        "std": 26.02082499332666
+      },
+      "throughput_txns_per_sec": {
+        "mean": 87.24808853922269,
+        "std": 1.9929535504885802
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.6320605001140697,
+        "std": 0.019285574960284817
+      },
+      "latency_p95_ms": {
+        "mean": 5.403813750793536,
+        "std": 0.548412773121016
+      },
+      "latency_p99_ms": {
+        "mean": 5.9701236670662166,
+        "std": 0.6887205077319446
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 288,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 4,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 29.166666666666668,
+        "std": 7.216878364870322
+      },
+      "throughput_txns_per_sec": {
+        "mean": 48.06870560703105,
+        "std": 0.9011417581515124
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 37.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 87.5,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 4571.428571428572,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.21132699718388417,
+        "std": 0.011887985687712948
+      },
+      "latency_p95_ms": {
+        "mean": 2.3537074652267616,
+        "std": 0.23577692092289762
+      },
+      "latency_p99_ms": {
+        "mean": 4.106394314342955,
+        "std": 0.15547798330071858
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 252,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 288
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 46.666666666666664,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 53.333333333333336
+      },
+      "mode": "SI",
+      "num_agents": 4,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 579.4554322410768,
+        "std": 5.313132747833156
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 95.1388888888889,
+        "std": 1.2028130608117258
+      },
+      "token_waste_per_committed_task": {
+        "mean": 5572.560386473429,
+        "std": 210.14099613180784
+      },
+      "latency_p50_ms": {
+        "mean": 0.28464650191987556,
+        "std": 0.02097866676855537
+      },
+      "latency_p95_ms": {
+        "mean": 0.7983824318216648,
+        "std": 0.02026542448165439
+      },
+      "latency_p99_ms": {
+        "mean": 0.8917031520589568,
+        "std": 0.011156600101435604
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 274,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 318
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 46.28847125922787,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 53.71152874077213
+      },
+      "mode": "SI",
+      "num_agents": 4,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 46.90426182343167,
+        "std": 0.8119972532365415
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 85.06944444444444,
+        "std": 1.591172116304109
+      },
+      "token_waste_per_committed_task": {
+        "mean": 5265.659712018807,
+        "std": 159.29337992391126
+      },
+      "latency_p50_ms": {
+        "mean": 0.12063799658790231,
+        "std": 0.049923835516421336
+      },
+      "latency_p95_ms": {
+        "mean": 3.0434657540657404,
+        "std": 0.1456299942347253
+      },
+      "latency_p99_ms": {
+        "mean": 3.670067368996872,
+        "std": 0.17668984933612417
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 245,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 403
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 37.80864197530864,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 62.191358024691354
+      },
+      "mode": "SI",
+      "num_agents": 4,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 52.692305945481976,
+        "std": 0.9664369341349498
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 3.5781433325610124,
+        "std": 0.11240509261093692
+      },
+      "latency_p95_ms": {
+        "mean": 6.184698577271774,
+        "std": 0.47014863503243526
+      },
+      "latency_p99_ms": {
+        "mean": 7.007722535005692,
+        "std": 0.3317319581403477
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 288,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "SI",
+      "num_agents": 4,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 58.333333333333336,
+        "std": 38.18813079129867
+      },
+      "throughput_txns_per_sec": {
+        "mean": 70.39029690010415,
+        "std": 2.3667134297685375
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 58.333333333333336,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 91.66666666666666,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 2909.090909090909,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.5993216691422276,
+        "std": 0.1395161590365002
+      },
+      "latency_p95_ms": {
+        "mean": 2.806102398365813,
+        "std": 0.08887335277051017
+      },
+      "latency_p99_ms": {
+        "mean": 4.771988537637906,
+        "std": 0.08002349989842805
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 264,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 192
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 57.89473684210527,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 42.10526315789473
+      },
+      "mode": "SI",
+      "num_agents": 4,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 39.12822887627597,
+        "std": 1.0387179492170033
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 75.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 7518.518518518518,
+        "std": 84.86251286955275
+      },
+      "latency_p50_ms": {
+        "mean": 0.17234450206160545,
+        "std": 0.01646154148840196
+      },
+      "latency_p95_ms": {
+        "mean": 2.916268134382941,
+        "std": 0.3092124634334017
+      },
+      "latency_p99_ms": {
+        "mean": 4.164432140726906,
+        "std": 0.09574643479939915
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 216,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 406
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 34.72794192396067,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 65.27205807603933
+      },
+      "mode": "OCC",
+      "num_agents": 4,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 543.7086830009514,
+        "std": 27.52717392989047
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 94.79166666666667,
+        "std": 1.8042195912175805
+      },
+      "token_waste_per_committed_task": {
+        "mean": 5753.199804592086,
+        "std": 295.47246800344504
+      },
+      "latency_p50_ms": {
+        "mean": 0.29083299402069923,
+        "std": 0.018619850730114452
+      },
+      "latency_p95_ms": {
+        "mean": 0.8502481333077109,
+        "std": 0.0320299972317181
+      },
+      "latency_p99_ms": {
+        "mean": 1.0063719943961287,
+        "std": 0.07112459347529893
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 273,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 327
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 45.50723916612767,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 54.49276083387233
+      },
+      "mode": "OCC",
+      "num_agents": 4,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 46.31549420148644,
+        "std": 2.0641007621058365
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 84.72222222222221,
+        "std": 2.168402082777229
+      },
+      "token_waste_per_committed_task": {
+        "mean": 5302.115408221339,
+        "std": 220.0648176513688
+      },
+      "latency_p50_ms": {
+        "mean": 0.08927133603719994,
+        "std": 0.0026337229716805956
+      },
+      "latency_p95_ms": {
+        "mean": 3.0666999167200024,
+        "std": 0.0852341669016418
+      },
+      "latency_p99_ms": {
+        "mean": 3.494304899019576,
+        "std": 0.09071055377354316
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 244,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 404
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 37.65432098765432,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 62.34567901234568
+      },
+      "mode": "OCC",
+      "num_agents": 4,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 33.13351896612091,
+        "std": 0.3178421475616126
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 75.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 8000.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 2.078453835565597,
+        "std": 0.008658507671496668
+      },
+      "latency_p95_ms": {
+        "mean": 5.140042917143243,
+        "std": 0.07685611823161613
+      },
+      "latency_p99_ms": {
+        "mean": 5.711717102531109,
+        "std": 0.4623490032285863
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 216,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 432
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 33.33333333333333,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 66.66666666666666
+      },
+      "mode": "OCC",
+      "num_agents": 4,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 63.48403618592196,
+        "std": 0.6009091259038566
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 83.33333333333334,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 5700.0,
+        "std": 50.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.09353632776765153,
+        "std": 0.007740054079658128
+      },
+      "latency_p95_ms": {
+        "mean": 2.8451881468451257,
+        "std": 0.20371007476121217
+      },
+      "latency_p99_ms": {
+        "mean": 4.777665846146796,
+        "std": 0.01697140496897668
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 240,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 342
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 41.2378438765918,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 58.7621561234082
+      },
+      "mode": "OCC",
+      "num_agents": 4,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 40.22828815758432,
+        "std": 0.16496047504225442
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 75.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 7537.037037037037,
+        "std": 32.07501495497927
+      },
+      "latency_p50_ms": {
+        "mean": 0.193137001285019,
+        "std": 0.009906903812899255
+      },
+      "latency_p95_ms": {
+        "mean": 2.6557170148104565,
+        "std": 0.5827794852040624
+      },
+      "latency_p99_ms": {
+        "mean": 4.0378871631886195,
+        "std": 0.029731447037904826
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 216,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 407
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 34.6711259754738,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 65.3288740245262
+      },
+      "mode": "SSI",
+      "num_agents": 4,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 549.0648848512391,
+        "std": 16.103214204549403
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 95.48611111111111,
+        "std": 1.5911721163041121
+      },
+      "token_waste_per_committed_task": {
+        "mean": 5606.445379460807,
+        "std": 322.5037778386414
+      },
+      "latency_p50_ms": {
+        "mean": 0.32499716568660614,
+        "std": 0.015351484681727662
+      },
+      "latency_p95_ms": {
+        "mean": 0.8423104838584549,
+        "std": 0.02920463946623549
+      },
+      "latency_p99_ms": {
+        "mean": 0.9485644801558614,
+        "std": 0.03207475933590259
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 275,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 321
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 46.15436162905631,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 53.845638370943696
+      },
+      "mode": "SSI",
+      "num_agents": 4,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 45.25231362993126,
+        "std": 2.8224430066636126
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 81.94444444444444,
+        "std": 3.3484898475670004
+      },
+      "token_waste_per_committed_task": {
+        "mean": 5596.444444444444,
+        "std": 367.2391490467658
+      },
+      "latency_p50_ms": {
+        "mean": 0.10433749897250284,
+        "std": 0.004152025346567029
+      },
+      "latency_p95_ms": {
+        "mean": 3.0039652459284603,
+        "std": 0.10672117213242623
+      },
+      "latency_p99_ms": {
+        "mean": 3.675323348579695,
+        "std": 0.14822248298872065
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 236,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 412
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 36.41975308641975,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 63.58024691358025
+      },
+      "mode": "SSI",
+      "num_agents": 4,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 33.16347301746156,
+        "std": 0.32770312269640084
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 75.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 8000.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 2.064304501497342,
+        "std": 0.017406921614947658
+      },
+      "latency_p95_ms": {
+        "mean": 5.083185495702007,
+        "std": 0.026415174941728604
+      },
+      "latency_p99_ms": {
+        "mean": 5.390636582160369,
+        "std": 0.04532434035068833
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 216,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 432
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 33.33333333333333,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 66.66666666666666
+      },
+      "mode": "SSI",
+      "num_agents": 4,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 63.86636352781608,
+        "std": 0.19409123031989894
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 83.33333333333334,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 4550.0,
+        "std": 100.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.23718066707563898,
+        "std": 0.021530055319668926
+      },
+      "latency_p95_ms": {
+        "mean": 3.3701366318079327,
+        "std": 0.35420238456327763
+      },
+      "latency_p99_ms": {
+        "mean": 4.7876292005336545,
+        "std": 0.3480475879684143
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 240,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 273
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 46.78789280132567,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 53.21210719867433
+      },
+      "mode": "SSI",
+      "num_agents": 4,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 53.33384608038295,
+        "std": 0.7778743201442402
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 76.625,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 3.4641124972646744,
+        "std": 0.14147358064942414
+      },
+      "latency_p95_ms": {
+        "mean": 13.154797417276617,
+        "std": 0.19001138569577078
+      },
+      "latency_p99_ms": {
+        "mean": 14.040551869159872,
+        "std": 0.5857924325948485
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 108,
+        "TIER3_REPLAN": 108,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 25.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 37.5,
+        "TIER3_REPLAN": 37.5,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 4,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 804.2293397171383,
+        "std": 22.79469001644274
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 59.4375,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.9073656668382076,
+        "std": 0.028444220227852365
+      },
+      "latency_p95_ms": {
+        "mean": 1.9981601678106624,
+        "std": 0.13052243986246118
+      },
+      "latency_p99_ms": {
+        "mean": 2.1579316807522746,
+        "std": 0.029710882352243353
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 162,
+        "TIER3_REPLAN": 54,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 25.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 56.25,
+        "TIER3_REPLAN": 18.75,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 4,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 61.61878194632984,
+        "std": 0.5262598282983383
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.14291549935781708,
+        "std": 0.0021887750663423283
+      },
+      "latency_p95_ms": {
+        "mean": 7.536807586196422,
+        "std": 0.013460595560558168
+      },
+      "latency_p99_ms": {
+        "mean": 8.581435215455711,
+        "std": 0.15620228567667915
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 162,
+        "TIER2_REBASE": 54,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 25.0,
+        "TIER1_COMMUTATIVE": 56.25,
+        "TIER2_REBASE": 18.75,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 4,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 49.570378800336925,
+        "std": 0.5289487055892862
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 224.25,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 6.512000334623735,
+        "std": 0.13286008301480196
+      },
+      "latency_p95_ms": {
+        "mean": 11.171821919560898,
+        "std": 0.6499536929286011
+      },
+      "latency_p99_ms": {
+        "mean": 11.765828896265399,
+        "std": 0.5571990151506337
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 216,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 25.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 75.0,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 4,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 96,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 77.27882878556954,
+        "std": 0.9947604496499217
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 51.083333333333336,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 2.315502996983317,
+        "std": 0.03493546339438164
+      },
+      "latency_p95_ms": {
+        "mean": 13.103100753748246,
+        "std": 0.36484219432156095
+      },
+      "latency_p99_ms": {
+        "mean": 14.550703083174689,
+        "std": 0.9902964841347482
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 144,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 72,
+        "TIER3_REPLAN": 72,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 50.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 25.0,
+        "TIER3_REPLAN": 25.0,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 4,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 59.00528996038076,
+        "std": 1.0048477993942049
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 2.5606514997586296,
+        "std": 0.06627795316384233
+      },
+      "latency_p95_ms": {
+        "mean": 12.596054267972551,
+        "std": 0.32322207048494345
+      },
+      "latency_p99_ms": {
+        "mean": 13.499468646477908,
+        "std": 0.49342953472903434
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 576,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 8,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 1030.3826616512997,
+        "std": 35.96896281065352
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.0587651656048063,
+        "std": 0.04145717944204612
+      },
+      "latency_p95_ms": {
+        "mean": 2.05826518140384,
+        "std": 0.040018795506145274
+      },
+      "latency_p99_ms": {
+        "mean": 2.2432130377274007,
+        "std": 0.08509246511079996
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 576,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 8,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 64.04013210097321,
+        "std": 0.6769283019353562
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.039643836013662316,
+        "std": 0.0004161247446999293
+      },
+      "latency_p95_ms": {
+        "mean": 8.370703733574675,
+        "std": 0.1120812605086868
+      },
+      "latency_p99_ms": {
+        "mean": 10.008111719119674,
+        "std": 0.19003088915814265
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 576,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 8,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 50.703880802231325,
+        "std": 0.20355501567785442
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 6.940868666182117,
+        "std": 0.2671720875857544
+      },
+      "latency_p95_ms": {
+        "mean": 12.036536865101274,
+        "std": 0.09115423693194422
+      },
+      "latency_p99_ms": {
+        "mean": 12.543222014792264,
+        "std": 0.13203103588786202
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 576,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 8,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 66.66666666666666,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 87.3150260287451,
+        "std": 1.0470616297151698
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.6644218325770149,
+        "std": 0.005897444257035015
+      },
+      "latency_p95_ms": {
+        "mean": 11.035238783612533,
+        "std": 0.1967494640486549
+      },
+      "latency_p99_ms": {
+        "mean": 12.502246281704478,
+        "std": 0.37184632001926804
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 576,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 8,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 36.111111111111114,
+        "std": 14.632852434517691
+      },
+      "throughput_txns_per_sec": {
+        "mean": 36.02894290709494,
+        "std": 0.8884877999734908
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 18.75,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 67.88194444444444,
+        "std": 1.0842010413886145
+      },
+      "token_waste_per_committed_task": {
+        "mean": 9610.393052664045,
+        "std": 399.8896313111327
+      },
+      "latency_p50_ms": {
+        "mean": 2.6166338357143104,
+        "std": 0.10075336185978512
+      },
+      "latency_p95_ms": {
+        "mean": 8.990509698196545,
+        "std": 0.13264659180840863
+      },
+      "latency_p99_ms": {
+        "mean": 12.18812292504785,
+        "std": 0.3105491649970784
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 391,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 939
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 29.40599899792871,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 70.5940010020713
+      },
+      "mode": "SI",
+      "num_agents": 8,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 215.69331215949836,
+        "std": 3.0059455119345913
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 12.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 47.048611111111114,
+        "std": 0.7955860581520561
+      },
+      "token_waste_per_committed_task": {
+        "mean": 21171.30109102752,
+        "std": 465.6956574759355
+      },
+      "latency_p50_ms": {
+        "mean": 1.5131224984846388,
+        "std": 0.05554061962447034
+      },
+      "latency_p95_ms": {
+        "mean": 2.9256016852741595,
+        "std": 0.045611428538437505
+      },
+      "latency_p99_ms": {
+        "mean": 3.2579639854763323,
+        "std": 0.09385692536973489
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 271,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1195
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 18.485925329936194,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 81.5140746700638
+      },
+      "mode": "SI",
+      "num_agents": 8,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 23.263544886810422,
+        "std": 0.739514252714939
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 12.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 43.75,
+        "std": 1.3779954745128085
+      },
+      "token_waste_per_committed_task": {
+        "mean": 15911.85781921152,
+        "std": 640.85459410103
+      },
+      "latency_p50_ms": {
+        "mean": 1.7990846657388222,
+        "std": 0.04589087985500286
+      },
+      "latency_p95_ms": {
+        "mean": 9.720920305456575,
+        "std": 0.1784482262073237
+      },
+      "latency_p99_ms": {
+        "mean": 11.066289845330175,
+        "std": 0.3304556769765682
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 252,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1252
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 16.75590969455511,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 83.24409030544489
+      },
+      "mode": "SI",
+      "num_agents": 8,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 49.29725352688445,
+        "std": 0.05484252826278416
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 7.361412831717947,
+        "std": 0.1726867678611128
+      },
+      "latency_p95_ms": {
+        "mean": 13.158118394009458,
+        "std": 0.0927704317474239
+      },
+      "latency_p99_ms": {
+        "mean": 13.977001736978618,
+        "std": 0.2640110000229787
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 576,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "SI",
+      "num_agents": 8,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 66.66666666666667,
+        "std": 14.433756729740644
+      },
+      "throughput_txns_per_sec": {
+        "mean": 58.62624378752134,
+        "std": 1.3203745936263014
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 45.83333333333333,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 78.64583333333333,
+        "std": 0.9021097956087902
+      },
+      "token_waste_per_committed_task": {
+        "mean": 5564.288237371953,
+        "std": 180.20194034852057
+      },
+      "latency_p50_ms": {
+        "mean": 3.2200963347956226,
+        "std": 0.23065172350327423
+      },
+      "latency_p95_ms": {
+        "mean": 11.48513436831611,
+        "std": 0.6927493083468186
+      },
+      "latency_p99_ms": {
+        "mean": 15.508624220868423,
+        "std": 0.8127985853136868
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 453,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 630
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 41.83204034178964,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 58.16795965821035
+      },
+      "mode": "SI",
+      "num_agents": 8,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 30.74454903174732,
+        "std": 0.7849976258957915
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 12.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 61.458333333333336,
+        "std": 2.270259866427434
+      },
+      "token_waste_per_committed_task": {
+        "mean": 12692.853573213393,
+        "std": 604.545741096597
+      },
+      "latency_p50_ms": {
+        "mean": 2.374849163364464,
+        "std": 0.26919668428017873
+      },
+      "latency_p95_ms": {
+        "mean": 9.243877352855632,
+        "std": 0.2954987341150489
+      },
+      "latency_p99_ms": {
+        "mean": 12.621881458326238,
+        "std": 0.40346792539189724
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 354,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1122
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 23.983739837398375,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 76.01626016260163
+      },
+      "mode": "OCC",
+      "num_agents": 8,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 208.23125037202038,
+        "std": 9.86357792511173
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 12.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 47.74305555555556,
+        "std": 1.5035163260146531
+      },
+      "token_waste_per_committed_task": {
+        "mean": 20874.853801169593,
+        "std": 795.8987929904761
+      },
+      "latency_p50_ms": {
+        "mean": 1.5598781586353045,
+        "std": 0.07033504711070519
+      },
+      "latency_p95_ms": {
+        "mean": 3.0959257152668815,
+        "std": 0.25459176885228696
+      },
+      "latency_p99_ms": {
+        "mean": 3.5060678922066777,
+        "std": 0.3202304516242288
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 275,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1195
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 18.7075339925682,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 81.2924660074318
+      },
+      "mode": "OCC",
+      "num_agents": 8,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 23.041169708237103,
+        "std": 1.2219182205865733
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 12.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 44.270833333333336,
+        "std": 1.3779954745128031
+      },
+      "token_waste_per_committed_task": {
+        "mean": 15685.15447069664,
+        "std": 551.4761439849003
+      },
+      "latency_p50_ms": {
+        "mean": 1.793096669037671,
+        "std": 0.0897450884273651
+      },
+      "latency_p95_ms": {
+        "mean": 9.990980419388505,
+        "std": 0.3470299995035366
+      },
+      "latency_p99_ms": {
+        "mean": 11.509154541951528,
+        "std": 1.1299981873750102
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 255,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1249
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 16.954316069057107,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 83.0456839309429
+      },
+      "mode": "OCC",
+      "num_agents": 8,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 14.20692610849505,
+        "std": 0.6810879401078764
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 12.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 37.84722222222222,
+        "std": 0.30070326520292734
+      },
+      "token_waste_per_committed_task": {
+        "mean": 23707.762557077625,
+        "std": 253.08504950778027
+      },
+      "latency_p50_ms": {
+        "mean": 3.742169833761485,
+        "std": 0.24055097700858502
+      },
+      "latency_p95_ms": {
+        "mean": 20.155178083708346,
+        "std": 0.8623192075955134
+      },
+      "latency_p99_ms": {
+        "mean": 23.447118115582278,
+        "std": 2.1064421542677447
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 218,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1292
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 14.43718640537726,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 85.56281359462274
+      },
+      "mode": "OCC",
+      "num_agents": 8,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 53.13489811808843,
+        "std": 3.876848482682079
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 12.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 73.78472222222221,
+        "std": 2.1049228564205054
+      },
+      "token_waste_per_committed_task": {
+        "mean": 8647.100815666197,
+        "std": 373.36198418464505
+      },
+      "latency_p50_ms": {
+        "mean": 1.7237183298372354,
+        "std": 0.0887116842055897
+      },
+      "latency_p95_ms": {
+        "mean": 10.855167772388084,
+        "std": 0.3461463947898229
+      },
+      "latency_p99_ms": {
+        "mean": 15.154744173826966,
+        "std": 0.4528300830857621
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 425,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 918
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 31.646326036007242,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 68.35367396399275
+      },
+      "mode": "OCC",
+      "num_agents": 8,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 29.239287295746944,
+        "std": 1.3356937719966624
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 12.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 59.548611111111114,
+        "std": 1.084201041388609
+      },
+      "token_waste_per_committed_task": {
+        "mean": 13216.663097022916,
+        "std": 315.9666185134278
+      },
+      "latency_p50_ms": {
+        "mean": 2.4415603305290765,
+        "std": 0.13200207566661154
+      },
+      "latency_p95_ms": {
+        "mean": 9.824405951318719,
+        "std": 0.40020922541110693
+      },
+      "latency_p99_ms": {
+        "mean": 12.805528432751693,
+        "std": 0.3142474181009551
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 343,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1133
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 23.238482384823847,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 76.76151761517615
+      },
+      "mode": "SSI",
+      "num_agents": 8,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 197.35802959408477,
+        "std": 6.296072287643253
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 12.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 47.395833333333336,
+        "std": 0.5208333333333357
+      },
+      "token_waste_per_committed_task": {
+        "mean": 21101.37707702925,
+        "std": 350.66740030624874
+      },
+      "latency_p50_ms": {
+        "mean": 1.6798406674449022,
+        "std": 0.03226364571384716
+      },
+      "latency_p95_ms": {
+        "mean": 3.157242733383706,
+        "std": 0.11292820707795284
+      },
+      "latency_p99_ms": {
+        "mean": 3.5510410568288844,
+        "std": 0.11061901988598913
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 273,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1200
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 18.53408530734509,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 81.4659146926549
+      },
+      "mode": "SSI",
+      "num_agents": 8,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 22.39311820274973,
+        "std": 0.5302509177153998
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 12.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 43.75,
+        "std": 1.0416666666666714
+      },
+      "token_waste_per_committed_task": {
+        "mean": 15906.249268472751,
+        "std": 496.30805109627914
+      },
+      "latency_p50_ms": {
+        "mean": 1.9920959991092484,
+        "std": 0.05942460373935344
+      },
+      "latency_p95_ms": {
+        "mean": 10.21929959776268,
+        "std": 0.22962655579251912
+      },
+      "latency_p99_ms": {
+        "mean": 11.447296891904749,
+        "std": 0.5578024134060375
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 252,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1252
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 16.755951847134096,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 83.24404815286591
+      },
+      "mode": "SSI",
+      "num_agents": 8,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 14.168040108468789,
+        "std": 0.1443161569512975
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 12.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 37.84722222222222,
+        "std": 0.6014065304058629
+      },
+      "token_waste_per_committed_task": {
+        "mean": 23674.174174174175,
+        "std": 428.1965333700267
+      },
+      "latency_p50_ms": {
+        "mean": 3.882742499020727,
+        "std": 0.08969209861822436
+      },
+      "latency_p95_ms": {
+        "mean": 19.83232488467668,
+        "std": 0.3410037186546156
+      },
+      "latency_p99_ms": {
+        "mean": 22.691839790883627,
+        "std": 0.2931345907934589
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 218,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1290
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 14.456233797670208,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 85.54376620232979
+      },
+      "mode": "SSI",
+      "num_agents": 8,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 52.474721146703324,
+        "std": 1.0978379739901627
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 41.66666666666667,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 73.95833333333334,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 7032.863849765258,
+        "std": 16.263387864496288
+      },
+      "latency_p50_ms": {
+        "mean": 2.481898828894676,
+        "std": 0.17060735956561793
+      },
+      "latency_p95_ms": {
+        "mean": 11.463696332793914,
+        "std": 0.2583605677770844
+      },
+      "latency_p99_ms": {
+        "mean": 15.825829589642426,
+        "std": 0.10213516622787018
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 426,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 749
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 36.25537171390295,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 63.74462828609705
+      },
+      "mode": "SSI",
+      "num_agents": 8,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 54.680990838348656,
+        "std": 0.7234667396318868
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 92.9375,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 6.724306333732481,
+        "std": 0.1517069136825684
+      },
+      "latency_p95_ms": {
+        "mean": 25.282467216311485,
+        "std": 0.26774096121381136
+      },
+      "latency_p99_ms": {
+        "mean": 27.164332151102524,
+        "std": 0.44265579168892233
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 252,
+        "TIER3_REPLAN": 252,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 12.5,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 43.75,
+        "TIER3_REPLAN": 43.75,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 8,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 613.4133265169976,
+        "std": 8.547215430167087
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 90.34375,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 2.8403251635609195,
+        "std": 0.1735381492314576
+      },
+      "latency_p95_ms": {
+        "mean": 5.7141078483255106,
+        "std": 0.13505184332492698
+      },
+      "latency_p99_ms": {
+        "mean": 6.164321960920158,
+        "std": 0.14005407665687913
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 378,
+        "TIER3_REPLAN": 126,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 12.5,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 65.625,
+        "TIER3_REPLAN": 21.875,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 8,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 61.3181430491839,
+        "std": 0.2505600118213515
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.1957941688791228,
+        "std": 0.0017678330165606427
+      },
+      "latency_p95_ms": {
+        "mean": 16.478746265541606,
+        "std": 0.323041075902054
+      },
+      "latency_p99_ms": {
+        "mean": 19.968073799342772,
+        "std": 0.4108490551881434
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 378,
+        "TIER2_REBASE": 126,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 12.5,
+        "TIER1_COMMUTATIVE": 65.625,
+        "TIER2_REBASE": 21.875,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 8,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 46.71126144936632,
+        "std": 0.17205909529622837
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 340.375,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 13.15237916666471,
+        "std": 0.09279913571814173
+      },
+      "latency_p95_ms": {
+        "mean": 23.243091450664604,
+        "std": 0.06589403862691516
+      },
+      "latency_p99_ms": {
+        "mean": 24.518166768393712,
+        "std": 0.4831583361712708
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 504,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 12.5,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 87.5,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 8,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 192,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 82.12607581117918,
+        "std": 0.7288782441715148
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 61.958333333333336,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 4.511958000269563,
+        "std": 0.08429542805236785
+      },
+      "latency_p95_ms": {
+        "mean": 21.552176239007753,
+        "std": 0.22481806745959307
+      },
+      "latency_p99_ms": {
+        "mean": 24.400947850032637,
+        "std": 0.26004632786449516
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 240,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 168,
+        "TIER3_REPLAN": 168,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 41.66666666666667,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 29.166666666666668,
+        "TIER3_REPLAN": 29.166666666666668,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 8,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 50.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 58.10334722699309,
+        "std": 1.2476504682625469
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 5.853941496752668,
+        "std": 0.07346124468486674
+      },
+      "latency_p95_ms": {
+        "mean": 26.27416718169115,
+        "std": 0.6465821343107654
+      },
+      "latency_p99_ms": {
+        "mean": 28.75836917368967,
+        "std": 0.6033265284892211
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1152,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 16,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 877.7030412905032,
+        "std": 44.46807541924196
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 2.306338671284417,
+        "std": 0.08497844066524318
+      },
+      "latency_p95_ms": {
+        "mean": 5.815877417868856,
+        "std": 0.1464863383807643
+      },
+      "latency_p99_ms": {
+        "mean": 6.569113073928749,
+        "std": 0.3277683622254295
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1152,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 16,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 25.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 62.42119154159294,
+        "std": 1.4377495685899335
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.03964866967483734,
+        "std": 0.0007666803078861641
+      },
+      "latency_p95_ms": {
+        "mean": 17.7165907198893,
+        "std": 0.9672229537617544
+      },
+      "latency_p99_ms": {
+        "mean": 21.291650722220467,
+        "std": 1.154166960114103
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1152,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 16,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 45.68477400483822,
+        "std": 1.2596174736752719
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 13.927872831118293,
+        "std": 0.5166936765422107
+      },
+      "latency_p95_ms": {
+        "mean": 25.631653300176065,
+        "std": 0.5444104647946288
+      },
+      "latency_p99_ms": {
+        "mean": 27.146344797026057,
+        "std": 0.7349179300574542
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1152,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 16,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 66.66666666666666,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 85.68415605918457,
+        "std": 2.922636080134446
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 1.140009168011602,
+        "std": 0.3728841519300121
+      },
+      "latency_p95_ms": {
+        "mean": 22.805331373820078,
+        "std": 0.5909127818713817
+      },
+      "latency_p99_ms": {
+        "mean": 26.044434403011117,
+        "std": 0.6839539071587803
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1152,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "NO_CC",
+      "num_agents": 16,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 37.5,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 30.627030647255513,
+        "std": 0.10284453754788452
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 9.375,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 57.89930555555556,
+        "std": 0.39779302907602804
+      },
+      "token_waste_per_committed_task": {
+        "mean": 13452.818445465504,
+        "std": 337.305935417321
+      },
+      "latency_p50_ms": {
+        "mean": 7.544688332321432,
+        "std": 0.1923445931586191
+      },
+      "latency_p95_ms": {
+        "mean": 23.625891884391113,
+        "std": 0.6584056708201583
+      },
+      "latency_p99_ms": {
+        "mean": 28.40962600496519,
+        "std": 1.1556889338966423
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 667,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 2243
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 22.924672457169205,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 77.07532754283079
+      },
+      "mode": "SI",
+      "num_agents": 16,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 93.51472063914787,
+        "std": 4.279062186817498
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 6.25,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 25.868055555555557,
+        "std": 1.0524614282102547
+      },
+      "token_waste_per_committed_task": {
+        "mean": 46514.48543689321,
+        "std": 2243.525910876042
+      },
+      "latency_p50_ms": {
+        "mean": 4.913829662352025,
+        "std": 0.03525915858584516
+      },
+      "latency_p95_ms": {
+        "mean": 8.554283650785994,
+        "std": 0.08647948112970914
+      },
+      "latency_p99_ms": {
+        "mean": 9.18781007145299,
+        "std": 0.1169318697757571
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 298,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 2884
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 9.365866270965421,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 90.63413372903457
+      },
+      "mode": "SI",
+      "num_agents": 16,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 13.456099375389854,
+        "std": 0.18202541613028866
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 6.25,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 25.34722222222222,
+        "std": 0.3007032652029294
+      },
+      "token_waste_per_committed_task": {
+        "mean": 32003.62811791383,
+        "std": 458.73817307039513
+      },
+      "latency_p50_ms": {
+        "mean": 7.419516667141579,
+        "std": 0.30968993213828155
+      },
+      "latency_p95_ms": {
+        "mean": 22.45280739880399,
+        "std": 0.48890970860477545
+      },
+      "latency_p99_ms": {
+        "mean": 27.16236838076534,
+        "std": 1.439952900207525
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 292,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 2920
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 9.090993629980936,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 90.90900637001906
+      },
+      "mode": "SI",
+      "num_agents": 16,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 47.10482663250455,
+        "std": 0.3721530533160039
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 14.903230000830566,
+        "std": 0.03043101656131284
+      },
+      "latency_p95_ms": {
+        "mean": 28.293368465771586,
+        "std": 0.44278908603710215
+      },
+      "latency_p99_ms": {
+        "mean": 31.101775542047122,
+        "std": 3.0690572303681334
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1152,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 100.0,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "SI",
+      "num_agents": 16,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 75.0,
+        "std": 25.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 54.674210711311616,
+        "std": 0.4164757222497369
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 39.58333333333333,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 73.09027777777777,
+        "std": 1.0524614282102605
+      },
+      "token_waste_per_committed_task": {
+        "mean": 6947.981868027469,
+        "std": 292.25513295433836
+      },
+      "latency_p50_ms": {
+        "mean": 8.183672837427972,
+        "std": 0.141189769173315
+      },
+      "latency_p95_ms": {
+        "mean": 28.81280979903143,
+        "std": 0.5303322617020937
+      },
+      "latency_p99_ms": {
+        "mean": 35.38036552544023,
+        "std": 0.6485073123610664
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 842,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1462
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 36.55405196536302,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 63.445948034636984
+      },
+      "mode": "SI",
+      "num_agents": 16,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 24.76623967935698,
+        "std": 1.1530361933920803
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 6.25,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 47.91666666666667,
+        "std": 2.3437499999999964
+      },
+      "token_waste_per_committed_task": {
+        "mean": 19188.81730119396,
+        "std": 1123.8046967821485
+      },
+      "latency_p50_ms": {
+        "mean": 7.463957331007502,
+        "std": 0.13111552149920402
+      },
+      "latency_p95_ms": {
+        "mean": 23.315637516498096,
+        "std": 0.5449563059955904
+      },
+      "latency_p99_ms": {
+        "mean": 28.457045206499338,
+        "std": 0.859222062700487
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 552,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 2643
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 17.276740713749156,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 82.72325928625084
+      },
+      "mode": "OCC",
+      "num_agents": 16,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 91.80310019448284,
+        "std": 3.9037749345643356
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 6.25,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 25.95486111111111,
+        "std": 1.0842010413886098
+      },
+      "token_waste_per_committed_task": {
+        "mean": 46395.941251764416,
+        "std": 2354.494320446327
+      },
+      "latency_p50_ms": {
+        "mean": 5.012519002775662,
+        "std": 0.04434781301637166
+      },
+      "latency_p95_ms": {
+        "mean": 8.766997050406644,
+        "std": 0.05935196095292589
+      },
+      "latency_p99_ms": {
+        "mean": 9.452008712299477,
+        "std": 0.1580167819408242
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 299,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 2886
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 9.38870011950139,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 90.6112998804986
+      },
+      "mode": "OCC",
+      "num_agents": 16,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 13.426315277224198,
+        "std": 0.2832881896298368
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 6.25,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 25.17361111111111,
+        "std": 0.3977930290760261
+      },
+      "token_waste_per_committed_task": {
+        "mean": 32326.63101051598,
+        "std": 629.493602330842
+      },
+      "latency_p50_ms": {
+        "mean": 7.327892002649605,
+        "std": 0.2737094890229175
+      },
+      "latency_p95_ms": {
+        "mean": 22.246610769070685,
+        "std": 0.4103704200482361
+      },
+      "latency_p99_ms": {
+        "mean": 26.73450103485568,
+        "std": 0.9108700401777576
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 290,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 2929
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 9.00920355234238,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 90.99079644765763
+      },
+      "mode": "OCC",
+      "num_agents": 16,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 6.429257206352187,
+        "std": 0.03564690639346744
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 6.25,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 19.270833333333332,
+        "std": 0.4510548978043951
+      },
+      "token_waste_per_committed_task": {
+        "mean": 54327.80581590964,
+        "std": 1378.9041249947675
+      },
+      "latency_p50_ms": {
+        "mean": 15.453862159726365,
+        "std": 0.4385899036693543
+      },
+      "latency_p95_ms": {
+        "mean": 62.717408117168816,
+        "std": 2.5123756585037764
+      },
+      "latency_p99_ms": {
+        "mean": 69.40972487175411,
+        "std": 3.0161261676027125
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 222,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 3014
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 6.860383884193408,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 93.13961611580659
+      },
+      "mode": "OCC",
+      "num_agents": 16,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 49.40363228705262,
+        "std": 1.314096637960613
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 6.25,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 68.75,
+        "std": 0.78125
+      },
+      "token_waste_per_committed_task": {
+        "mean": 10490.974578537538,
+        "std": 142.0767896143038
+      },
+      "latency_p50_ms": {
+        "mean": 6.736281662597321,
+        "std": 0.3566811492198739
+      },
+      "latency_p95_ms": {
+        "mean": 28.055359537635614,
+        "std": 0.22794280816743748
+      },
+      "latency_p99_ms": {
+        "mean": 35.326827656729925,
+        "std": 0.53710851942718
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 792,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 2077
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 27.60515645592165,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 72.39484354407834
+      },
+      "mode": "OCC",
+      "num_agents": 16,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 24.44633422613634,
+        "std": 1.6290238293503088
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 6.25,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 49.30555555555556,
+        "std": 3.545239211226067
+      },
+      "token_waste_per_committed_task": {
+        "mean": 18587.38002132954,
+        "std": 1676.2263607755904
+      },
+      "latency_p50_ms": {
+        "mean": 8.013380000193138,
+        "std": 0.4003296204547273
+      },
+      "latency_p95_ms": {
+        "mean": 24.590312117409965,
+        "std": 0.6806604667437774
+      },
+      "latency_p99_ms": {
+        "mean": 29.813726110005494,
+        "std": 0.46091274626570633
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 568,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 2628
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 17.772081729484682,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 82.22791827051532
+      },
+      "mode": "SSI",
+      "num_agents": 16,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 86.87074606411909,
+        "std": 2.115505438746629
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 6.25,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 25.694444444444446,
+        "std": 0.6014065304058609
+      },
+      "token_waste_per_committed_task": {
+        "mean": 46884.666666666664,
+        "std": 1271.0567781705636
+      },
+      "latency_p50_ms": {
+        "mean": 5.264982663599464,
+        "std": 0.0790108948217052
+      },
+      "latency_p95_ms": {
+        "mean": 9.088242852158146,
+        "std": 0.12361932847012502
+      },
+      "latency_p99_ms": {
+        "mean": 10.928523889209206,
+        "std": 1.836970314565592
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 296,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 2890
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 9.290781400687505,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 90.70921859931249
+      },
+      "mode": "SSI",
+      "num_agents": 16,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 13.209187902940547,
+        "std": 0.6611528656728545
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 6.25,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 25.868055555555557,
+        "std": 1.434263163355756
+      },
+      "token_waste_per_committed_task": {
+        "mean": 31271.268645259544,
+        "std": 2073.658062986708
+      },
+      "latency_p50_ms": {
+        "mean": 7.975428835682881,
+        "std": 0.41092558836953147
+      },
+      "latency_p95_ms": {
+        "mean": 23.021267484000415,
+        "std": 0.5163908722892869
+      },
+      "latency_p99_ms": {
+        "mean": 27.478556141819936,
+        "std": 1.2123844874116316
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 298,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 2905
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 9.304828771642699,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 90.69517122835731
+      },
+      "mode": "SSI",
+      "num_agents": 16,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 7.0479956956576295,
+        "std": 0.33026533222501236
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 6.25,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 21.614583333333332,
+        "std": 1.0416666666666679
+      },
+      "token_waste_per_committed_task": {
+        "mean": 47810.26506725286,
+        "std": 2594.8795124945123
+      },
+      "latency_p50_ms": {
+        "mean": 16.228101832287695,
+        "std": 0.1981470990086492
+      },
+      "latency_p95_ms": {
+        "mean": 63.12641321468011,
+        "std": 0.10884652416404669
+      },
+      "latency_p99_ms": {
+        "mean": 70.43000540696084,
+        "std": 0.43199333110933147
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 249,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 2971
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 7.733401896551786,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 92.26659810344822
+      },
+      "mode": "SSI",
+      "num_agents": 16,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 48.629256355684575,
+        "std": 0.6029841831831766
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 37.5,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 69.18402777777779,
+        "std": 1.4342631633557466
+      },
+      "token_waste_per_committed_task": {
+        "mean": 8616.041523052592,
+        "std": 272.1012555783772
+      },
+      "latency_p50_ms": {
+        "mean": 8.037472667638212,
+        "std": 0.09692135907379523
+      },
+      "latency_p95_ms": {
+        "mean": 30.289672834624067,
+        "std": 0.9777722271425565
+      },
+      "latency_p99_ms": {
+        "mean": 37.269941262493376,
+        "std": 0.966353722586255
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 797,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 1716
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 31.715452303378036,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 68.28454769662197
+      },
+      "mode": "SSI",
+      "num_agents": 16,
+      "family": "mixed_enterprise"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 54.71810712654259,
+        "std": 0.7486333888850346
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 115.765625,
+        "std": 0.9807860058321092
+      },
+      "latency_p50_ms": {
+        "mean": 15.00263233416869,
+        "std": 0.2605782224273636
+      },
+      "latency_p95_ms": {
+        "mean": 53.84652730305484,
+        "std": 0.5432555759055447
+      },
+      "latency_p99_ms": {
+        "mean": 59.46110591112908,
+        "std": 1.86343947430212
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 540,
+        "TIER3_REPLAN": 540,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 6.25,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 46.875,
+        "TIER3_REPLAN": 46.875,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 16,
+      "family": "budget_fulfillment"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 473.6068137314247,
+        "std": 5.828804372702404
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 142.08854166666666,
+        "std": 0.03168105484529544
+      },
+      "latency_p50_ms": {
+        "mean": 8.534687665815,
+        "std": 0.0601408991825681
+      },
+      "latency_p95_ms": {
+        "mean": 17.536040066139925,
+        "std": 0.2702335931844155
+      },
+      "latency_p99_ms": {
+        "mean": 21.685978031891874,
+        "std": 5.002136113660752
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 810,
+        "TIER3_REPLAN": 270,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 6.25,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 70.3125,
+        "TIER3_REPLAN": 23.4375,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 16,
+      "family": "codebase_refactor"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 60.599696377756835,
+        "std": 0.42604226997041805
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "latency_p50_ms": {
+        "mean": 0.3039049988728948,
+        "std": 0.001074324370851602
+      },
+      "latency_p95_ms": {
+        "mean": 36.41769536964905,
+        "std": 1.3398496716293278
+      },
+      "latency_p99_ms": {
+        "mean": 44.65622488855541,
+        "std": 1.4948949842183403
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 810,
+        "TIER2_REBASE": 270,
+        "TIER3_REPLAN": 0,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 6.25,
+        "TIER1_COMMUTATIVE": 70.3125,
+        "TIER2_REBASE": 23.4375,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 16,
+      "family": "telemetry_rollout"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 42.70752365147177,
+        "std": 1.3210259473375434
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 539.9852430555555,
+        "std": 0.005421005206973395
+      },
+      "latency_p50_ms": {
+        "mean": 26.46024399776555,
+        "std": 0.8659219574978868
+      },
+      "latency_p95_ms": {
+        "mean": 49.60527657919252,
+        "std": 1.5319939935895885
+      },
+      "latency_p99_ms": {
+        "mean": 51.99074417910501,
+        "std": 3.322629464895488
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 72,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 1080,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 6.25,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 93.75,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 16,
+      "family": "oncall_handoff"
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 24,
+      "total_tasks_per_seed": 384,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 77.95537147033431,
+        "std": 1.3661337628098937
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 77.50694444444444,
+        "std": 0.6321709568101496
+      },
+      "latency_p50_ms": {
+        "mean": 10.660048161904948,
+        "std": 0.18845555739185083
+      },
+      "latency_p95_ms": {
+        "mean": 53.0656458623222,
+        "std": 0.49576781670918224
+      },
+      "latency_p99_ms": {
+        "mean": 60.708090006034304,
+        "std": 1.7563007034251712
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 432,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 360,
+        "TIER3_REPLAN": 360,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 37.5,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 31.25,
+        "TIER3_REPLAN": 31.25,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC",
+      "num_agents": 16,
+      "family": "mixed_enterprise"
+    }
+  ],
+  "token_reductions": {
+    "2": {
+      "agent_mvcc_tokens": 46.12,
+      "occ_tokens": 2000.0,
+      "ssi_tokens": 1866.67,
+      "reduction_vs_occ_pct": 97.69,
+      "reduction_vs_ssi_pct": 97.53
+    },
+    "4": {
+      "agent_mvcc_tokens": 82.28,
+      "occ_tokens": 6377.23,
+      "ssi_tokens": 6177.05,
+      "reduction_vs_occ_pct": 98.71,
+      "reduction_vs_ssi_pct": 98.67
+    },
+    "8": {
+      "agent_mvcc_tokens": 117.12,
+      "occ_tokens": 15105.8,
+      "ssi_tokens": 14851.22,
+      "reduction_vs_occ_pct": 99.22,
+      "reduction_vs_ssi_pct": 99.21
+    },
+    "16": {
+      "agent_mvcc_tokens": 175.07,
+      "occ_tokens": 25134.56,
+      "ssi_tokens": 23750.72,
+      "reduction_vs_occ_pct": 99.3,
+      "reduction_vs_ssi_pct": 99.26
+    }
+  },
+  "ablation_n8": [
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 960,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 32.705123996670544,
+        "std": 1.025404808834985
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 18.333333333333332,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 52.604166666666664,
+        "std": 1.057176204697107
+      },
+      "token_waste_per_committed_task": {
+        "mean": 14838.987844825997,
+        "std": 367.88865969282995
+      },
+      "latency_p50_ms": {
+        "mean": 2.2054423388908617,
+        "std": 0.034656413816876286
+      },
+      "latency_p95_ms": {
+        "mean": 13.546829236778038,
+        "std": 0.038053614114325215
+      },
+      "latency_p99_ms": {
+        "mean": 19.720204083084056,
+        "std": 0.580962764236028
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1515,
+        "TIER1_COMMUTATIVE": 0,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 5625
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 21.218579878877932,
+        "TIER1_COMMUTATIVE": 0.0,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 78.78142012112207
+      },
+      "mode": "SSI",
+      "num_agents": 8
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 960,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 33.876384416933575,
+        "std": 0.44594561229439594
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 31.458333333333332,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 55.97222222222222,
+        "std": 0.9451845547789015
+      },
+      "token_waste_per_committed_task": {
+        "mean": 12504.891935308498,
+        "std": 325.9587955843178
+      },
+      "latency_p50_ms": {
+        "mean": 2.3913624948666743,
+        "std": 0.034009862638787865
+      },
+      "latency_p95_ms": {
+        "mean": 14.94371176255906,
+        "std": 0.23213062581275926
+      },
+      "latency_p99_ms": {
+        "mean": 21.306227347328484,
+        "std": 0.653354354535805
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 1234,
+        "TIER1_COMMUTATIVE": 378,
+        "TIER2_REBASE": 0,
+        "TIER3_REPLAN": 0,
+        "ABORT": 4861
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 19.06441318954946,
+        "TIER1_COMMUTATIVE": 5.839666959828843,
+        "TIER2_REBASE": 0.0,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 75.0959198506217
+      },
+      "mode": "AGENT_MVCC_T1",
+      "num_agents": 8
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 960,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 48.21512691069874,
+        "std": 0.8397275554155879
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 63.541666666666664,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 77.88194444444444,
+        "std": 0.33484898475669883
+      },
+      "token_waste_per_committed_task": {
+        "mean": 4654.948167927607,
+        "std": 39.02773146022023
+      },
+      "latency_p50_ms": {
+        "mean": 3.3159409989214814,
+        "std": 0.13649151050428898
+      },
+      "latency_p95_ms": {
+        "mean": 20.677143699382814,
+        "std": 0.3404691829468198
+      },
+      "latency_p99_ms": {
+        "mean": 25.56551955489946,
+        "std": 0.2416746257189518
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 940,
+        "TIER1_COMMUTATIVE": 378,
+        "TIER2_REBASE": 925,
+        "TIER3_REPLAN": 0,
+        "ABORT": 2549
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 19.616050974327766,
+        "TIER1_COMMUTATIVE": 7.888149660760161,
+        "TIER2_REBASE": 19.30302916239284,
+        "TIER3_REPLAN": 0.0,
+        "ABORT": 53.192770202519235
+      },
+      "mode": "AGENT_MVCC_T1_T2",
+      "num_agents": 8
+    },
+    {
+      "num_seeds": 3,
+      "num_workflows_per_seed": 120,
+      "total_tasks_per_seed": 960,
+      "silent_corruption_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "write_skew_violation_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "throughput_txns_per_sec": {
+        "mean": 69.55701762432146,
+        "std": 1.4623621528605708
+      },
+      "first_attempt_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "overall_commit_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "token_waste_per_committed_task": {
+        "mean": 117.12326388888889,
+        "std": 0.0006014065304053132
+      },
+      "latency_p50_ms": {
+        "mean": 4.57685533183394,
+        "std": 0.08955853098375662
+      },
+      "latency_p95_ms": {
+        "mean": 22.68200646455322,
+        "std": 0.5955416844861345
+      },
+      "latency_p99_ms": {
+        "mean": 25.810353103006488,
+        "std": 0.6181375583300253
+      },
+      "tier_counts_sum": {
+        "DIRECT_COMMIT": 528,
+        "TIER1_COMMUTATIVE": 378,
+        "TIER2_REBASE": 924,
+        "TIER3_REPLAN": 1050,
+        "ABORT": 0
+      },
+      "tier_pcts_mean": {
+        "DIRECT_COMMIT": 18.333333333333332,
+        "TIER1_COMMUTATIVE": 13.125,
+        "TIER2_REBASE": 32.083333333333336,
+        "TIER3_REPLAN": 36.45833333333333,
+        "ABORT": 0.0
+      },
+      "mode": "AGENT_MVCC_FULL",
+      "num_agents": 8
+    }
+  ]
+}

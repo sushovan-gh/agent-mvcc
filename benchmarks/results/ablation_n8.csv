@@ -1,0 +1,5 @@
+mode,num_agents,silent_corruption_pct_mean,silent_corruption_pct_std,write_skew_pct_mean,write_skew_pct_std,throughput_txns_s_mean,throughput_txns_s_std,first_attempt_commit_pct_mean,overall_commit_pct_mean,token_waste_per_committed_mean,token_waste_per_committed_std,latency_p50_ms_mean,latency_p95_ms_mean,latency_p99_ms_mean,tier_direct_pct,tier_t1_pct,tier_t2_pct,tier_t3_pct,tier_abort_pct
+SSI,8,0.0,0.0,0.0,0.0,32.705,1.025,18.333,52.604,14838.988,367.889,2.2054,13.5468,19.7202,21.219,0.0,0.0,0.0,78.781
+AGENT_MVCC_T1,8,0.0,0.0,0.0,0.0,33.876,0.446,31.458,55.972,12504.892,325.959,2.3914,14.9437,21.3062,19.064,5.84,0.0,0.0,75.096
+AGENT_MVCC_T1_T2,8,0.0,0.0,0.0,0.0,48.215,0.84,63.542,77.882,4654.948,39.028,3.3159,20.6771,25.5655,19.616,7.888,19.303,0.0,53.193
+AGENT_MVCC_FULL,8,0.0,0.0,0.0,0.0,69.557,1.462,100.0,100.0,117.123,0.001,4.5769,22.682,25.8104,18.333,13.125,32.083,36.458,0.0

@@ -90,3 +90,46 @@ def test_cross_state_atomic_rollback_on_invariant_failure(tmp_path: Path):
     assert fs.current_state_hash() == fs_hash_before
     assert rest.current_state_hash() == rest_hash_before
     assert len(compensated) == 1
+
+
+def test_multi_adapter_rollback_with_interleaved_adapter_versions():
+    """Regression test: rollback must restore each adapter's own pre-commit version when adapters lag."""
+    coord = TransactionCoordinator(mode=IsolationMode.AGENT_MVCC)
+    sql = DuckDBSQLAdapter()
+    sql.initialize([
+        "CREATE TABLE ledger (id INTEGER, spent INTEGER)",
+        "INSERT INTO ledger VALUES (1, 0)",
+    ])
+    rest = RestMCPAdapter()
+    rest.seed_resource("/alloc", {"pending": 0})
+    coord.register_adapter(sql)
+    coord.register_adapter(rest)
+
+    coord.register_invariant(
+        "cap_1000",
+        lambda adapters: (
+            adapters["sql"].query_committed("SELECT spent FROM ledger WHERE id = 1")[0][0]
+            + adapters["rest_mcp"].get_committed_resource("/alloc")["pending"]
+            <= 1000
+        ),
+    )
+
+    # Txn 1 mutates SQL only (sql v1, rest v0, coord v1)
+    t1 = coord.begin("a1")
+    sql.execute(t1, "UPDATE ledger SET spent = spent + 400 WHERE id = 1")
+    assert coord.commit(t1).committed
+
+    # Txn 2 mutates REST only (sql v1, rest v2, coord v2) -> sql does NOT have snapshot v2!
+    t2 = coord.begin("a2")
+    rest.patch(t2, "/alloc", {"pending": 500})
+    assert coord.commit(t2).committed
+
+    # Txn 3 mutates SQL only and violates cap_1000 (400 + 300 + 500 = 1200 > 1000)
+    t3 = coord.begin("a3")
+    sql.execute(t3, "UPDATE ledger SET spent = spent + 300 WHERE id = 1")
+    r3 = coord.commit(t3)
+    assert not r3.committed
+
+    # SQL must have rolled back cleanly to 400 (NOT stayed at 700!)
+    assert sql.query_committed("SELECT spent FROM ledger WHERE id = 1")[0][0] == 400
+    assert rest.get_committed_resource("/alloc")["pending"] == 500
