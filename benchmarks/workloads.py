@@ -188,9 +188,7 @@ def _safe_barrier_wait(barrier: threading.Barrier) -> None:
         pass
 
 
-# ---------------------------------------------------------------------------
 # Family 1: Cross-State Budget & Order Fulfillment (SQL + REST/MCP)
-# ---------------------------------------------------------------------------
 
 
 def _run_budget_cross_state_skew(
@@ -462,9 +460,7 @@ def _run_budget_sql_rest_rebase(
     )
 
 
-# ---------------------------------------------------------------------------
 # Family 2: Parallel Codebase Refactoring & Release Metadata (Git/FS + REST)
-# ---------------------------------------------------------------------------
 
 
 def _build_service_py(num_agents: int) -> str:
@@ -703,9 +699,7 @@ def _run_codebase_overlapping_ast(
     )
 
 
-# ---------------------------------------------------------------------------
 # Family 3: Telemetry, Metrics & Feature Flag Rollout (SQL + REST/MCP)
-# ---------------------------------------------------------------------------
 
 
 def _run_telemetry_pure_commutative(
@@ -889,9 +883,7 @@ def _run_telemetry_agg_rebase(
     )
 
 
-# ---------------------------------------------------------------------------
 # Family 4: On-Call Shift & Incident Handoff (SQL + REST/MCP + Git/FS)
-# ---------------------------------------------------------------------------
 
 
 def _run_oncall_handoff(
@@ -1111,9 +1103,7 @@ def _run_oncall_handoff(
     )
 
 
-# ---------------------------------------------------------------------------
 # Family 5: Mixed Contention Enterprise Workflow (SQL + Git/FS + REST/MCP)
-# ---------------------------------------------------------------------------
 
 
 def _run_mixed_non_cyclic_rw(
@@ -1317,9 +1307,7 @@ def _run_mixed_cross_state_3state(
     return res
 
 
-# ---------------------------------------------------------------------------
 # Suite Generator: 120 workflows per sweep (24 per family)
-# ---------------------------------------------------------------------------
 
 WorkflowRunner = Callable[[BenchmarkModeConfig, int, int], WorkflowResult]
 
