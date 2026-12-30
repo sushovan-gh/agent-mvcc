@@ -135,16 +135,3 @@ MIT License. See [`LICENSE`](LICENSE).
 ## Author
 
 **Sushovan Mandal** — Independent Researcher
-
-## Citation
-
-If you use this repository in your work, please cite:
-
-```bibtex
-@misc{mandal2026agentmvcc,
-  author       = {Sushovan Mandal},
-  title        = {AgentMVCC: Serializable Multi-Agent Concurrency Control and Cost-Aware Semantic Conflict Resolution Across Heterogeneous Tool State},
-  year         = {2026},
-  howpublished = {\url{https://github.com/sushovan-gh/agent-mvcc}}
-}
-```
